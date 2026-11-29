@@ -46,6 +46,18 @@ public final class StructureLoadGuard {
     }
 
     private static final Map<UUID, Info> INFO = new HashMap<>();
+
+    /**
+     * 1.0.5: naves que acaban de llegar de otra dimensión (Cosmonautics, transportador). No son estructuras que se
+     * cargan en el suelo sino naves en vuelo, a menudo con piezas unidas (resortes, bisagras…): frenarlas pieza por
+     * pieza, cada una por su lado, rompía las uniones al llegar (se veía al bajar a Fulgor: las zonas sin cargar se
+     * daban por "suelo" y se frenaban todas las piezas en cuanto caían a más de 3 m/s).
+     */
+    private static final java.util.Set<UUID> ARRIVED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    public static void arrived(UUID id) {
+        if (id != null) ARRIVED.add(id);
+    }
     private static final Map<UUID, Long> LAST_MAXQ_LOG = new HashMap<>();
 
     public static void register() {
@@ -69,7 +81,7 @@ public final class StructureLoadGuard {
             if (info == null || now - info.lastSeen > UNSEEN_RESET_TICKS) {
                 info = new Info();
                 info.firstSeen = now;
-                info.groundedAtLoad = StormPhysics.isGrounded(level, ship.boundingBox());
+                info.groundedAtLoad = !ARRIVED.remove(ship.getUniqueId()) && StormPhysics.isGrounded(level, ship.boundingBox());
                 INFO.put(ship.getUniqueId(), info);
             }
             info.lastSeen = now;
@@ -103,6 +115,7 @@ public final class StructureLoadGuard {
                 if (now - it.next().getValue().lastSeen > 1200) it.remove();
             }
             LAST_MAXQ_LOG.entrySet().removeIf(e -> now - e.getValue() > 1200);
+            if (ARRIVED.size() > 512) ARRIVED.clear();
         }
     }
 

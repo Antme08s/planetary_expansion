@@ -18,12 +18,5 @@ public abstract class BlockEntityRegistryIdsMixin {
     private static void planetaryExpansion$remapIds(BlockEntityRegistry.BlockEntityInfo info, CallbackInfoReturnable<CompoundTag> cir) {
         CompoundTag tag = cir.getReturnValue();
         ShipGroups.remapIds(tag, info == null ? null : info.moveInfo());
-        // TEMPORAL: vigilar el caminante de Let It Walk al llegar (ver WalkerWatch)
-        try {
-            if (tag != null && "let_it_walk:walker_core".equals(tag.getString("id")))
-                dev.antme08.planetaryexpansion.transporter.WalkerWatch.expect(
-                        new net.minecraft.core.BlockPos(tag.getInt("x"), tag.getInt("y"), tag.getInt("z")));
-        } catch (Throwable ignored) {
-        }
     }
 }
