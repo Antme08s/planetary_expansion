@@ -627,7 +627,19 @@ public class WarpDriveBlockEntity extends BlockEntity {
         PlanetaryExpansion.LOGGER.warn("[Distorsión] Salto cancelado en {}", worldPosition);
     }
 
+    /** Frena la nave y (1.0.5) las piezas unidas a ella, todas a la vez, para que el grupo no se separe. */
     private static void stopShip(ServerSubLevel ship) {
+        if (ship == null || ship.isRemoved()) return;
+        java.util.Collection<dev.ryanhcode.sable.sublevel.SubLevel> group;
+        try {
+            group = dev.antme08.planetaryexpansion.transporter.ShipGroups.group(ship, false);
+        } catch (Throwable t) {
+            group = java.util.List.of(ship);
+        }
+        for (var s : group) if (s instanceof ServerSubLevel one) stopOne(one);
+    }
+
+    private static void stopOne(ServerSubLevel ship) {
         if (ship == null || ship.isRemoved()) return;
         try {
             RigidBodyHandle body = RigidBodyHandle.of(ship);

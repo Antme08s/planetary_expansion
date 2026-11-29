@@ -78,6 +78,13 @@ public final class StructureLoadGuard {
         for (SubLevel sub : container.getAllSubLevels()) {
             if (!(sub instanceof ServerSubLevel ship) || ship.isRemoved()) continue;
             Info info = INFO.get(ship.getUniqueId());
+            if (info == null) {
+                // 1.0.5: las físicas ven la nave en cuanto se crea, antes de que tenga bloques (caja vacía en 0,0,0).
+                // Así se tomaba por "apoyada" (zona sin cargar) una nave que estaba llegando de otra dimensión, antes
+                // de que se supiera que llegaba. Se espera a que tenga bloques.
+                BoundingBox3dc b = ship.boundingBox();
+                if (b == null || (b.maxX() - b.minX() <= 0 && b.maxY() - b.minY() <= 0 && b.maxZ() - b.minZ() <= 0)) continue;
+            }
             if (info == null || now - info.lastSeen > UNSEEN_RESET_TICKS) {
                 info = new Info();
                 info.firstSeen = now;
@@ -86,6 +93,10 @@ public final class StructureLoadGuard {
             }
             info.lastSeen = now;
             if (!info.groundedAtLoad || now - info.firstSeen > GRACE_TICKS) continue;
+
+            // 1.0.5: una pieza unida a otras (resortes, bisagras, cuerdas…) no se frena por su cuenta: frenar cada
+            // pieza por separado tira de las uniones y las rompe
+            if (joined(ship)) continue;
 
             RigidBodyHandle handle = system.getPhysicsHandle(ship);
             if (handle == null || !handle.isValid()) continue;
@@ -116,6 +127,15 @@ public final class StructureLoadGuard {
             }
             LAST_MAXQ_LOG.entrySet().removeIf(e -> now - e.getValue() > 1200);
             if (ARRIVED.size() > 512) ARRIVED.clear();
+        }
+    }
+
+    private static boolean joined(ServerSubLevel ship) {
+        try {
+            return dev.ryanhcode.sable.api.SubLevelHelper.getConnectedChain(ship).size() > 1
+                    || dev.ryanhcode.sable.api.SubLevelHelper.getLoadingDependencyChain(ship).size() > 1;
+        } catch (Throwable t) {
+            return false;
         }
     }
 
