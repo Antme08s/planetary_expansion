@@ -73,7 +73,7 @@ public final class HazardArmor {
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerItem(Capabilities.FluidHandler.ITEM,
-                (stack, context) -> new JetpackFluidHandlerItemStack(() -> RocketDataComponents.JETPACK_FUEL, stack, 8000, 4000),
+                (stack, context) -> new SuitFluids.Handler(stack),
                 CHESTPLATE.get());
     }
 
@@ -82,7 +82,7 @@ public final class HazardArmor {
         if (!tab.getNamespace().equals("rocketnautics") || !tab.getPath().equals("world_tab")) return;
         try {
             for (DeferredItem<? extends Item> item : new DeferredItem[]{LEAD_SHEET, HELMET, CHESTPLATE, LEGGINGS, BOOTS}) {
-                event.accept(item.get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.accept(SuitFluids.charged(item.get().getDefaultInstance()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             }
         } catch (RuntimeException e) {
             PlanetaryExpansion.LOGGER.error("[Armaduras] No se pudo añadir la Hazard Armor a la pestaña {}", tab, e);

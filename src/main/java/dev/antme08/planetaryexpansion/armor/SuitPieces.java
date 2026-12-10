@@ -86,10 +86,35 @@ public final class SuitPieces {
             return info.texture();
         }
 
+        /** Cosmonautics solo rellena la pechera con cubetas de lava; aquí también con oxígeno (SuitFluids). */
+        @Override
+        public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, net.minecraft.world.inventory.Slot slot, net.minecraft.world.inventory.ClickAction action, net.minecraft.world.entity.player.Player player, net.minecraft.world.entity.SlotAccess access) {
+            return super.overrideOtherStackedOnMe(stack, other, slot, action, player, access)
+                    || SuitFluids.fillFromOxygenBucket(stack, other, action, player, access);
+        }
+
+        /** El aire del casco es el depósito de oxígeno, no el de lava (SuitFluids). */
+        @Override
+        public int getAir(ItemStack stack) {
+            return SuitFluids.oxygen(stack);
+        }
+
+        @Override
+        public Integer setAir(ItemStack stack, int air) {
+            return SuitFluids.setOxygen(stack, air);
+        }
+
+        /** La barra de Cosmonautics (naranja, con el oxígeno) se sustituye por las dos de SuitTankBars. */
+        @Override
+        public boolean isBarVisible(ItemStack stack) {
+            return false;
+        }
+
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
             super.appendHoverText(stack, context, tooltip, flag);
             info.tooltip("chestplate", tooltip);
+            SuitFluids.tooltip(stack, tooltip);
         }
     }
 
