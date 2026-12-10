@@ -72,7 +72,8 @@ public final class SuitPieces {
         private final Info info;
 
         public Jetpack(Info info, Properties properties) {
-            super(properties);
+            // Cosmonautics 26.12: BaseArmorItem de Create pide una localización de textura; getArmorTexture se sobrescribe abajo.
+            super(properties, info.texture());
             this.info = info;
         }
 

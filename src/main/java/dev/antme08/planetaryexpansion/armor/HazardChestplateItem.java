@@ -25,7 +25,9 @@ import java.util.function.Consumer;
  */
 public class HazardChestplateItem extends JetpackItem implements CustomSuitPiece {
     public HazardChestplateItem(Properties properties) {
-        super(properties);
+        // Cosmonautics 26.12: el jetpack hereda de BaseArmorItem de Create y pide la localización de textura (aquí no se usa:
+        // getArmorTexture se sobrescribe más abajo con la del traje).
+        super(properties, ResourceLocation.fromNamespaceAndPath("planetary_expansion", "hazard_armor"));
     }
 
     @Override
