@@ -273,6 +273,9 @@ def build():
     # Marte: roca salmón del paquete
     out["martian_rock"] = quant(seamless(fix_edge(tile(6, 3))), 8)
     out["martian_rock_bricks"] = quant(fix_edge(tile(8, 3)), 8)
+    # 1.0.5.1: cara de arriba lisa y cara de abajo empedrada, como la arenisca (el lado sigue siendo martian_rock)
+    out["martian_rock_top"] = quant(seamless(fix_edge(tile(8, 2))), 8)
+    out["martian_rock_bottom"] = quant(seamless(fix_edge(tile(7, 4))), 8)
     out["polished_martian_rock"] = quant(seamless(fix_edge(tile(7, 3))), 7)
     # Ignis: basalto oscuro y corteza de lava (tres variantes)
     out["ignis_rock"] = basalt(quant(seamless(fix_edge(tile(3, 6))), 7))

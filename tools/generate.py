@@ -2002,15 +2002,20 @@ def build_rock_families():
     FACING_Y = {"east": 0, "south": 90, "west": 180, "north": 270}
     shapes = {"straight": "", "inner_left": "_inner", "inner_right": "_inner", "outer_left": "_outer", "outer_right": "_outer"}
     stair_ids, slab_ids, rocks = [], [], []
+    # 1.0.5.1: la roca marciana tiene cara de arriba y de abajo propias (como la arenisca); el resto usa una sola textura
+    FACES = {"martian_rock": {"bottom": "martian_rock_bottom", "top": "martian_rock_top", "side": "martian_rock"}}
     for base, en, es, prefix in FAMILIES:
-        model(base, "minecraft:block/cube_all", {"all": base})
+        if base in FACES:
+            model(base, "minecraft:block/cube_bottom_top", FACES[base])
+        else:
+            model(base, "minecraft:block/cube_all", {"all": base})
         write(f"assets/{NS}/blockstates/{base}.json", {"variants": {"": {"model": rl(f"block/{base}")}}})
         write(f"assets/{NS}/models/item/{base}.json", {"parent": rl(f"block/{base}")})
         lang(base, en, es)
         loot(base)
         rocks.append(B(base))
         st_, sl_ = f"{prefix}_stairs", f"{prefix}_slab"
-        tx = {"bottom": base, "top": base, "side": base}
+        tx = FACES.get(base) or {"bottom": base, "top": base, "side": base}
         model(st_, "minecraft:block/stairs", tx)
         model(st_ + "_inner", "minecraft:block/inner_stairs", tx)
         model(st_ + "_outer", "minecraft:block/outer_stairs", tx)
@@ -3480,7 +3485,7 @@ def build_cerulea():
     stair_ids, slab_ids, wood_stairs, wood_slabs = [], [], [], []
     for prefix, base, en, es, kind in MATS:
         st_, sl_ = f"{prefix}_stairs", f"{prefix}_slab"
-        tx = {"bottom": base, "top": base, "side": base}
+        tx = FACES.get(base) or {"bottom": base, "top": base, "side": base}
         model(st_, "minecraft:block/stairs", tx)
         model(st_ + "_inner", "minecraft:block/inner_stairs", tx)
         model(st_ + "_outer", "minecraft:block/outer_stairs", tx)
@@ -4176,7 +4181,7 @@ def build_velo():
                                  ("velo_rock_brick", "velo_rock_bricks", "Velo Rock Brick", "de ladrillos de roca de Velo"),
                                  ("polished_velo_rock", "polished_velo_rock", "Polished Velo Rock", "de roca de Velo pulida")):
         st_, sl_ = f"{prefix}_stairs", f"{prefix}_slab"
-        tx = {"bottom": base, "top": base, "side": base}
+        tx = FACES.get(base) or {"bottom": base, "top": base, "side": base}
         model(st_, "minecraft:block/stairs", tx)
         model(st_ + "_inner", "minecraft:block/inner_stairs", tx)
         model(st_ + "_outer", "minecraft:block/outer_stairs", tx)
@@ -4530,7 +4535,7 @@ def build_ferra():
                                  ("ferra_rock_brick", "ferra_rock_bricks", "Ferra Rock Brick", "de ladrillos de roca de Ferra"),
                                  ("polished_ferra_rock", "polished_ferra_rock", "Polished Ferra Rock", "de roca de Ferra pulida")):
         st_, sl_ = f"{prefix}_stairs", f"{prefix}_slab"
-        tx = {"bottom": base, "top": base, "side": base}
+        tx = FACES.get(base) or {"bottom": base, "top": base, "side": base}
         model(st_, "minecraft:block/stairs", tx)
         model(st_ + "_inner", "minecraft:block/inner_stairs", tx)
         model(st_ + "_outer", "minecraft:block/outer_stairs", tx)
@@ -4995,7 +5000,7 @@ def build_titan():
                                  ("titan_ice_rock_brick", "titan_ice_rock_bricks", "Titan Ice Rock Brick", "de ladrillos de roca de hielo de Titán"),
                                  ("polished_titan_ice_rock", "polished_titan_ice_rock", "Polished Titan Ice Rock", "de roca de hielo de Titán pulida")):
         st_, sl_ = f"{prefix}_stairs", f"{prefix}_slab"
-        tx = {"bottom": base, "top": base, "side": base}
+        tx = FACES.get(base) or {"bottom": base, "top": base, "side": base}
         model(st_, "minecraft:block/stairs", tx)
         model(st_ + "_inner", "minecraft:block/inner_stairs", tx)
         model(st_ + "_outer", "minecraft:block/outer_stairs", tx)
@@ -5345,7 +5350,7 @@ def build_fulgor():
                                  ("fulgor_basalt_brick", "fulgor_basalt_bricks", "Storm Basalt Brick", "de ladrillos de basalto de tormenta"),
                                  ("polished_fulgor_basalt", "polished_fulgor_basalt", "Polished Storm Basalt", "de basalto de tormenta pulido")):
         st_, sl_ = f"{prefix}_stairs", f"{prefix}_slab"
-        tx = {"bottom": base, "top": base, "side": base}
+        tx = FACES.get(base) or {"bottom": base, "top": base, "side": base}
         model(st_, "minecraft:block/stairs", tx)
         model(st_ + "_inner", "minecraft:block/inner_stairs", tx)
         model(st_ + "_outer", "minecraft:block/outer_stairs", tx)
