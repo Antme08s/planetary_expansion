@@ -40,7 +40,7 @@ public final class ThermalSuit {
     public static final DeferredItem<SuitPieces.Helmet> HELMET = ITEMS.register("thermal_helmet",
             () -> new SuitPieces.Helmet(INFO, ArmorMaterials.NETHERITE, piece(ArmorItem.Type.HELMET)));
     public static final DeferredItem<SuitPieces.Jetpack> CHESTPLATE = ITEMS.register("thermal_chestplate",
-            () -> new SuitPieces.Jetpack(INFO, new Item.Properties().stacksTo(1).fireResistant()));
+            () -> SuitPieces.Jetpack.create(INFO, new Item.Properties().stacksTo(1).fireResistant()));
     public static final DeferredItem<SuitPieces.Leggings> LEGGINGS = ITEMS.register("thermal_leggings",
             () -> new SuitPieces.Leggings(INFO, ArmorMaterials.NETHERITE, piece(ArmorItem.Type.LEGGINGS)));
     public static final DeferredItem<SuitPieces.Boots> BOOTS = ITEMS.register("thermal_boots",

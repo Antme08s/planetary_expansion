@@ -71,10 +71,21 @@ public final class SuitPieces {
     public static class Jetpack extends JetpackItem implements CustomSuitPiece {
         private final Info info;
 
+        /** Cosmonautics hasta la 26.12.310 (JetpackItem(Properties)). */
         public Jetpack(Info info, Properties properties) {
-            // Cosmonautics 26.12: BaseArmorItem de Create pide una localización de textura; getArmorTexture se sobrescribe abajo.
-            super(properties, info.texture());
+            super(properties);
             this.info = info;
+        }
+
+        /** Cosmonautics desde la 26.12.332 (JetpackItem(Properties, ResourceLocation)); la textura no se usa, getArmorTexture se sobrescribe. */
+        public Jetpack(Info info, Properties properties, ResourceLocation textureLoc) {
+            super(properties, textureLoc);
+            this.info = info;
+        }
+
+        /** Elige el constructor que existe en el Cosmonautics instalado (ver JetpackCompat). */
+        public static Jetpack create(Info info, Properties properties) {
+            return JetpackCompat.TEXTURE_CONSTRUCTOR ? new Jetpack(info, properties, info.texture()) : new Jetpack(info, properties);
         }
 
         @Override

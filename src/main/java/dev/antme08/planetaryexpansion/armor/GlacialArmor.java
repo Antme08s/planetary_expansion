@@ -45,7 +45,7 @@ public final class GlacialArmor {
     public static final DeferredItem<GlacialHelmetItem> HELMET = ITEMS.register("glacial_helmet",
             () -> new GlacialHelmetItem(ArmorMaterials.NETHERITE, piece(ArmorItem.Type.HELMET), TEXTURE_LOC));
     public static final DeferredItem<GlacialChestplateItem> CHESTPLATE = ITEMS.register("glacial_chestplate",
-            () -> new GlacialChestplateItem(new Item.Properties().stacksTo(1).fireResistant()));
+            () -> GlacialChestplateItem.create(new Item.Properties().stacksTo(1).fireResistant()));
     public static final DeferredItem<GlacialLeggingsItem> LEGGINGS = ITEMS.register("glacial_leggings",
             () -> new GlacialLeggingsItem(ArmorMaterials.NETHERITE, piece(ArmorItem.Type.LEGGINGS), TEXTURE_LOC));
     public static final DeferredItem<GlacialBootsItem> BOOTS = ITEMS.register("glacial_boots",

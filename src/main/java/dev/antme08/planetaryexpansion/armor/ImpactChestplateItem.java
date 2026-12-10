@@ -24,10 +24,21 @@ import java.util.function.Consumer;
  * Su capa de dibujo del jetpack se salta para esta pieza (JetpackLayerMixin): se ve el diseño propio.
  */
 public class ImpactChestplateItem extends JetpackItem implements CustomSuitPiece {
+    private static final ResourceLocation TEXTURE_LOC = ResourceLocation.fromNamespaceAndPath("planetary_expansion", "impact_armor");
+
+    /** Cosmonautics hasta la 26.12.310 (JetpackItem(Properties)). */
     public ImpactChestplateItem(Properties properties) {
-        // Cosmonautics 26.12: el jetpack hereda de BaseArmorItem de Create y pide la localización de textura (aquí no se usa:
-        // getArmorTexture se sobrescribe más abajo con la del traje).
-        super(properties, ResourceLocation.fromNamespaceAndPath("planetary_expansion", "impact_armor"));
+        super(properties);
+    }
+
+    /** Cosmonautics desde la 26.12.332 (JetpackItem(Properties, ResourceLocation)); la textura no se usa, getArmorTexture se sobrescribe. */
+    public ImpactChestplateItem(Properties properties, ResourceLocation textureLoc) {
+        super(properties, textureLoc);
+    }
+
+    /** Elige el constructor que existe en el Cosmonautics instalado (ver JetpackCompat). */
+    public static ImpactChestplateItem create(Properties properties) {
+        return JetpackCompat.TEXTURE_CONSTRUCTOR ? new ImpactChestplateItem(properties, TEXTURE_LOC) : new ImpactChestplateItem(properties);
     }
 
     @Override

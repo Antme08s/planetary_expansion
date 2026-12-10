@@ -49,7 +49,7 @@ public final class SeaDiverArmor {
     public static final DeferredItem<SeaDiverHelmetItem> HELMET = ITEMS.register("sea_diver_helmet",
             () -> new SeaDiverHelmetItem(ArmorMaterials.NETHERITE, piece(ArmorItem.Type.HELMET), TEXTURE_LOC));
     public static final DeferredItem<SeaDiverChestplateItem> CHESTPLATE = ITEMS.register("sea_diver_chestplate",
-            () -> new SeaDiverChestplateItem(new Item.Properties().stacksTo(1).fireResistant()));
+            () -> SeaDiverChestplateItem.create(new Item.Properties().stacksTo(1).fireResistant()));
     public static final DeferredItem<SeaDiverLeggingsItem> LEGGINGS = ITEMS.register("sea_diver_leggings",
             () -> new SeaDiverLeggingsItem(ArmorMaterials.NETHERITE, piece(ArmorItem.Type.LEGGINGS), TEXTURE_LOC));
     public static final DeferredItem<SeaDiverBootsItem> BOOTS = ITEMS.register("sea_diver_boots",

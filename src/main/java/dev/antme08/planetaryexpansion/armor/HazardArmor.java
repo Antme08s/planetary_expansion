@@ -50,7 +50,7 @@ public final class HazardArmor {
     public static final DeferredItem<HazardHelmetItem> HELMET = ITEMS.register("hazard_helmet",
             () -> new HazardHelmetItem(ArmorMaterials.NETHERITE, piece(ArmorItem.Type.HELMET), TEXTURE_LOC));
     public static final DeferredItem<HazardChestplateItem> CHESTPLATE = ITEMS.register("hazard_chestplate",
-            () -> new HazardChestplateItem(new Item.Properties().stacksTo(1).fireResistant()));
+            () -> HazardChestplateItem.create(new Item.Properties().stacksTo(1).fireResistant()));
     public static final DeferredItem<HazardLeggingsItem> LEGGINGS = ITEMS.register("hazard_leggings",
             () -> new HazardLeggingsItem(ArmorMaterials.NETHERITE, piece(ArmorItem.Type.LEGGINGS), TEXTURE_LOC));
     public static final DeferredItem<HazardBootsItem> BOOTS = ITEMS.register("hazard_boots",

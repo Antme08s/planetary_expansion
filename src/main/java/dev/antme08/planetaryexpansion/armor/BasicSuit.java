@@ -33,7 +33,7 @@ public final class BasicSuit {
     public static final DeferredItem<SuitPieces.Helmet> HELMET = ITEMS.register("basic_helmet",
             () -> new SuitPieces.Helmet(INFO, ArmorMaterials.IRON, piece(ArmorItem.Type.HELMET)));
     public static final DeferredItem<SuitPieces.Jetpack> CHESTPLATE = ITEMS.register("basic_chestplate",
-            () -> new SuitPieces.Jetpack(INFO, new Item.Properties().stacksTo(1)));
+            () -> SuitPieces.Jetpack.create(INFO, new Item.Properties().stacksTo(1)));
     public static final DeferredItem<SuitPieces.Leggings> LEGGINGS = ITEMS.register("basic_leggings",
             () -> new SuitPieces.Leggings(INFO, ArmorMaterials.IRON, piece(ArmorItem.Type.LEGGINGS)));
     public static final DeferredItem<SuitPieces.Boots> BOOTS = ITEMS.register("basic_boots",

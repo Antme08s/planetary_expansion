@@ -48,7 +48,7 @@ public final class ImpactArmor {
             () -> new ImpactHelmetItem(ArmorMaterials.NETHERITE, piece(ArmorItem.Type.HELMET), TEXTURE_LOC));
     // Sin durabilidad, como el jetpack de Cosmonautics: su barra muestra el combustible.
     public static final DeferredItem<ImpactChestplateItem> CHESTPLATE = ITEMS.register("impact_chestplate",
-            () -> new ImpactChestplateItem(new Item.Properties().stacksTo(1).fireResistant()));
+            () -> ImpactChestplateItem.create(new Item.Properties().stacksTo(1).fireResistant()));
     public static final DeferredItem<ImpactLeggingsItem> LEGGINGS = ITEMS.register("impact_leggings",
             () -> new ImpactLeggingsItem(ArmorMaterials.NETHERITE, piece(ArmorItem.Type.LEGGINGS), TEXTURE_LOC));
     public static final DeferredItem<ImpactBootsItem> BOOTS = ITEMS.register("impact_boots",
