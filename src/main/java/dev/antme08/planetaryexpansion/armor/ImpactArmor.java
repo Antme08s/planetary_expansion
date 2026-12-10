@@ -65,10 +65,10 @@ public final class ImpactArmor {
         NeoForge.EVENT_BUS.register(ImpactArmor.class);
     }
 
-    /** Recarga con lava, cubo o surtidor (Spout), igual que el jetpack de Cosmonautics. */
+    /** Recarga con lava u oxígeno, cubo o surtidor (Spout); lava como el jetpack de Cosmonautics, oxígeno solo para el aire (SuitFluids). */
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerItem(Capabilities.FluidHandler.ITEM,
-                (stack, context) -> new JetpackFluidHandlerItemStack(() -> RocketDataComponents.JETPACK_FUEL, stack, 8000, 4000),
+                (stack, context) -> new SuitFluids.Handler(stack),
                 CHESTPLATE.get());
     }
 
@@ -92,7 +92,7 @@ public final class ImpactArmor {
         if (after == null && !worldTab) return;
         try {
             for (DeferredItem<? extends Item> item : new DeferredItem[]{HELMET, CHESTPLATE, LEGGINGS, BOOTS}) {
-                ItemStack stack = item.get().getDefaultInstance();
+                ItemStack stack = SuitFluids.charged(item.get().getDefaultInstance());
                 if (after != null) {
                     event.insertAfter(after, stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                     after = stack;
