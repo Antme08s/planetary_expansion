@@ -266,11 +266,12 @@ public final class StormManager {
             boolean living = entity instanceof LivingEntity;
             if (!living && !(entity instanceof ItemEntity) && !(entity instanceof ExperienceOrb)
                     && !(entity instanceof FallingBlockEntity)) continue;
-            if (!StormShelter.exposedToWind(entity)) continue;
             // 1.0.5: una entidad en un chunk que no se actualiza (jugador lejos) no aplica rozamiento, así que la velocidad
             // se acumulaba tick a tick y al volver chocaba contra todo; y las que están dentro de una estructura de Sable
-            // las mueve la estructura, no el viento
+            // las mueve la estructura, no el viento. 1.0.5.1: esta comprobación (barata) va primero: la mayoría de las
+            // entidades del nivel están lejos, y así no se calcula para ellas si están a cielo abierto ni si están en una nave.
             if (!level.isPositionEntityTicking(entity.blockPosition())) continue;
+            if (!StormShelter.exposedToWind(entity)) continue;
             double a = type.entityAccel * intensity * wind * gust * (living ? 1.0 : 0.6);
             Vec3 m = entity.getDeltaMovement();
             double nx = m.x + dx * a, nz = m.z + dz * a;

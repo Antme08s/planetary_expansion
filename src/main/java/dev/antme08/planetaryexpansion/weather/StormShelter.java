@@ -49,15 +49,45 @@ public final class StormShelter {
         }
     }
 
+    /**
+     * 1.0.5.1: las cajas de las estructuras se leen una vez por tick (y por hilo: el cliente y el servidor integrado corren
+     * aparte) en lugar de pedirle a Sable la lista completa por cada entidad que se pregunta, que en tormenta son todas.
+     */
+    private static final class ShipBoxes {
+        java.lang.ref.WeakReference<Level> level = new java.lang.ref.WeakReference<>(null);
+        long time = Long.MIN_VALUE;
+        double[] boxes = new double[0]; // minX, minY, minZ, maxX, maxY, maxZ por estructura
+        int count;
+    }
+
+    private static final ThreadLocal<ShipBoxes> SHIP_BOXES = ThreadLocal.withInitial(ShipBoxes::new);
+
+    private static ShipBoxes shipBoxes(Level level) {
+        ShipBoxes sb = SHIP_BOXES.get();
+        long now = level.getGameTime();
+        if (sb.level.get() == level && sb.time == now) return sb;
+        sb.level = new java.lang.ref.WeakReference<>(level);
+        sb.time = now;
+        sb.count = 0;
+        SubLevelContainer container = SubLevelContainer.getContainer(level);
+        if (container == null) return sb;
+        for (SubLevel sub : container.getAllSubLevels()) {
+            BoundingBox3dc b = sub.boundingBox();
+            if (sb.boxes.length < (sb.count + 1) * 6) sb.boxes = java.util.Arrays.copyOf(sb.boxes, Math.max(48, sb.boxes.length * 2));
+            int i = sb.count++ * 6;
+            sb.boxes[i] = b.minX(); sb.boxes[i + 1] = b.minY(); sb.boxes[i + 2] = b.minZ();
+            sb.boxes[i + 3] = b.maxX(); sb.boxes[i + 4] = b.maxY(); sb.boxes[i + 5] = b.maxZ();
+        }
+        return sb;
+    }
+
     public static boolean insideAnyShip(Level level, Vec3 pos) {
         try {
-            SubLevelContainer container = SubLevelContainer.getContainer(level);
-            if (container == null) return false;
-            for (SubLevel sub : container.getAllSubLevels()) {
-                BoundingBox3dc b = sub.boundingBox();
-                if (pos.x >= b.minX() && pos.x <= b.maxX()
-                        && pos.y >= b.minY() && pos.y <= b.maxY()
-                        && pos.z >= b.minZ() && pos.z <= b.maxZ()) {
+            ShipBoxes sb = shipBoxes(level);
+            double[] a = sb.boxes;
+            for (int k = 0, n = sb.count * 6; k < n; k += 6) {
+                if (pos.x >= a[k] && pos.x <= a[k + 3] && pos.y >= a[k + 1] && pos.y <= a[k + 4]
+                        && pos.z >= a[k + 2] && pos.z <= a[k + 5]) {
                     return true;
                 }
             }
