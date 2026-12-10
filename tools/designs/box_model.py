@@ -73,14 +73,25 @@ def render(img, ox, oy, S, ELEMENTS, paint, glowing, turn=0):
 
 
 
-def atlas(ELEMENTS, paint, png_path):
-    """Pinta todas las caras en un atlas y devuelve {(i, cara): uv} en unidades de modelo (0..16)."""
-    imgs = []
+def atlas(ELEMENTS, paint, png_path, dedupe=False):
+    """Pinta todas las caras en un atlas y devuelve {(i, cara): uv} en unidades de modelo (0..16).
+    dedupe=True: las caras iguales (mismo material, cara y tamaño) comparten textura y la semilla sale del propio nombre."""
+    import zlib
+    imgs, owner, cache = [], {}, {}
     for i, el in enumerate(ELEMENTS):
         for (name, o, u, v, n, w, h) in faces(el):
             tw, th = max(1, math.ceil(w)), max(1, math.ceil(h))
-            imgs.append((i, name, paint(el[6], name, tw, th, i * 7 + len(name))))
-    for size in (32, 64, 128, 256):
+            if dedupe:
+                key = (el[6], name, tw, th)
+                if key not in cache:
+                    seed = zlib.crc32(repr(key).encode()) & 0xFFFFFF
+                    cache[key] = len(imgs)
+                    imgs.append((i, name, paint(el[6], name, tw, th, seed)))
+                owner[(i, name)] = cache[key]
+            else:
+                owner[(i, name)] = len(imgs)
+                imgs.append((i, name, paint(el[6], name, tw, th, i * 7 + len(name))))
+    for size in (32, 64, 128, 256, 512, 1024):
         order = sorted(range(len(imgs)), key=lambda k: (-imgs[k][2].size[1], -imgs[k][2].size[0]))
         pos, x, y, row = {}, 0, 0, 0
         for k in order:
@@ -89,11 +100,12 @@ def atlas(ELEMENTS, paint, png_path):
             pos[k] = (x, y); x += w; row = max(row, h)
         if y + row <= size: break
     img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    uv = {}
     for k, (i, name, im) in enumerate(imgs):
         img.paste(im, pos[k])
-        w, h = im.size
-        f = 16.0 / size
+    uv = {}
+    f = 16.0 / size
+    for (i, name), k in owner.items():
+        w, h = imgs[k][2].size
         uv[(i, name)] = [round(pos[k][0] * f, 4), round(pos[k][1] * f, 4), round((pos[k][0] + w) * f, 4), round((pos[k][1] + h) * f, 4)]
     img.save(png_path)
     return uv

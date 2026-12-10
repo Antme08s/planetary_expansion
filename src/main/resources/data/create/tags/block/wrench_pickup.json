@@ -12,6 +12,8 @@
     "planetary_expansion:inertial_dampener_casing",
     "planetary_expansion:inertial_dampener_drive",
     "planetary_expansion:inertial_dampener_coolant_port",
-    "planetary_expansion:inertial_dampener_redstone_port"
+    "planetary_expansion:inertial_dampener_redstone_port",
+    "planetary_expansion:oxygen_distributor",
+    "planetary_expansion:oxygen_extractor"
   ]
 }

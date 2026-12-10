@@ -37,7 +37,9 @@ public final class PlanetaryExpansion {
                 .playToClient(StormSyncPayload.TYPE, StormSyncPayload.CODEC,
                         (payload, context) -> context.enqueueWork(() -> ClientStormState.receive(payload)))
                 .playToClient(dev.antme08.planetaryexpansion.weather.ThrustPayload.TYPE, dev.antme08.planetaryexpansion.weather.ThrustPayload.CODEC,
-                        (payload, context) -> context.enqueueWork(() -> dev.antme08.planetaryexpansion.client.ClientThrust.receive(payload))));
+                        (payload, context) -> context.enqueueWork(() -> dev.antme08.planetaryexpansion.client.ClientThrust.receive(payload)))
+                .playToClient(dev.antme08.planetaryexpansion.oxygen.RoomAirPayload.TYPE, dev.antme08.planetaryexpansion.oxygen.RoomAirPayload.CODEC,
+                        (payload, context) -> context.enqueueWork(() -> dev.antme08.planetaryexpansion.oxygen.RoomAirSync.receive(payload))));
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(() -> {
             StormPhysics.register();
             dev.antme08.planetaryexpansion.weather.StructureLoadGuard.register();
@@ -57,6 +59,7 @@ public final class PlanetaryExpansion {
         NeoForge.EVENT_BUS.register(dev.antme08.planetaryexpansion.diag.BlockLossLog.class);
         dev.antme08.planetaryexpansion.armor.BasicSuit.register(modBus);      // 0.7.64: traje de inicio
         dev.antme08.planetaryexpansion.armor.ImpactArmor.register(modBus);
+        dev.antme08.planetaryexpansion.armor.SuitFluids.register(modBus); // 1.0.5: depósito de oxígeno de las pecheras
         dev.antme08.planetaryexpansion.armor.GlacialArmor.register(modBus);
         dev.antme08.planetaryexpansion.armor.HazardArmor.register(modBus);
         dev.antme08.planetaryexpansion.armor.SeaDiverArmor.register(modBus);
@@ -66,6 +69,9 @@ public final class PlanetaryExpansion {
         dev.antme08.planetaryexpansion.worldgen.VenusLavaVentFeature.register(modBus);
         dev.antme08.planetaryexpansion.gravity.GravityGenerator.register(modBus);
         dev.antme08.planetaryexpansion.dampener.InertialDampener.register(modBus);
+        dev.antme08.planetaryexpansion.oxygen.OxygenDetector.register(modBus); // 1.0.5: detector de oxígeno para bases fijas
+        dev.antme08.planetaryexpansion.oxygen.OxygenExtractor.register(modBus); // 1.0.5: oxilita y extractor de oxígeno
+        dev.antme08.planetaryexpansion.rocks.RockBlocks.register(modBus); // 1.0.5: rocas de Marte e Ignis
         dev.antme08.planetaryexpansion.warp.Warp.register(modBus);
         dev.antme08.planetaryexpansion.freezer.TimeFreezer.register(modBus); // 1.0.4: congelador del tiempo espacial
         dev.antme08.planetaryexpansion.transporter.SpaceTransporter.register(modBus); // 1.0.4: transportador espacial
@@ -84,11 +90,19 @@ public final class PlanetaryExpansion {
         dev.antme08.planetaryexpansion.fulgor.mobs.FulgorMobs.register(modBus); // 1.0.4: criaturas de Fulgor
         dev.antme08.planetaryexpansion.cerulea.CeruleaSea.register(modBus); // 1.0.3: plantas del mar de Cerúlea
         dev.antme08.planetaryexpansion.transporter.ShipGroups.registerFixers(); // 1.0.5: uniones entre naves al cambiar de dimensión
+        NeoForge.EVENT_BUS.register(dev.antme08.planetaryexpansion.weather.MobDeathLog.class); // 1.0.5: diagnóstico de muertes de animales
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientStormEffects.register();
             modBus.addListener(dev.antme08.planetaryexpansion.client.ArmorModels::onRegisterReloadListeners);
+            modBus.addListener(dev.antme08.planetaryexpansion.client.SuitTankBars::register); // 1.0.5: barras de lava y oxígeno
             NeoForge.EVENT_BUS.register(dev.antme08.planetaryexpansion.client.SuitBodyHider.class);
+            NeoForge.EVENT_BUS.register(dev.antme08.planetaryexpansion.client.ItemDescriptions.class); // 1.0.5: descripciones de máquinas
             NeoForge.EVENT_BUS.register(dev.antme08.planetaryexpansion.client.PlanetMapRefresh.class);
+            modBus.addListener(dev.antme08.planetaryexpansion.oxygen.client.OxygenExtractorScreen::register); // 1.0.5: menú del extractor
+            modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers ev) -> { // 1.0.5: nivel visible
+                ev.registerBlockEntityRenderer(dev.antme08.planetaryexpansion.oxygen.OxygenDetector.BE.get(), dev.antme08.planetaryexpansion.oxygen.client.OxygenFluidRenderers.Distributor::new);
+                ev.registerBlockEntityRenderer(dev.antme08.planetaryexpansion.oxygen.OxygenExtractor.EXTRACTOR_BE.get(), dev.antme08.planetaryexpansion.oxygen.client.OxygenFluidRenderers.Extractor::new);
+            });
             dev.antme08.planetaryexpansion.gravity.GravityGeneratorClient.register(modBus);
             dev.antme08.planetaryexpansion.dampener.InertialDampenerClient.register(modBus);
             dev.antme08.planetaryexpansion.warp.client.WarpClient.register(modBus);

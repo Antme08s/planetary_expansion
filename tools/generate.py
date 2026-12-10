@@ -22,7 +22,7 @@ import shutil
 import sys
 
 NS = "planetary_expansion"
-MOD_VERSION = "1.0.4.1"
+MOD_VERSION = "1.0.5"
 
 VANILLA = sys.argv[1]
 OUT = sys.argv[2]
@@ -66,7 +66,20 @@ def datamap_add(rel, values):
     write(rel, {"values": cur})
 
 
+# 1.0.5: texturas fijas de los planetas (tools/planet_textures.py las dibuja en tools/designs/planets).
+# Cerulea sigue con biome_sampler. Se aplica aqui para no tocar cada build_*.
+PLANET_TEX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "designs", "planets")
+FIXED_PLANET_TEXTURES = ["amber", "aurelia", "saturn", "titan", "venus", "mars", "ferra", "fulgor",
+                         "ice_world", "ignis", "thalassa", "velo", "moon"]
+
+
 def data(rel, obj):
+    if rel.startswith("universe_planets/") and rel.split("/", 1)[1] in FIXED_PLANET_TEXTURES:
+        name = rel.split("/", 1)[1]
+        obj = dict(obj)
+        obj["planet_texture"] = {"type": "resloc", "texture": f"{NS}:textures/planet/{name}.png"}
+        with open(os.path.join(PLANET_TEX_DIR, name + ".png"), "rb") as f:
+            write_bytes(f"assets/{NS}/textures/planet/{name}.png", f.read())
     write(f"data/{NS}/{rel}.json", obj)
 
 
@@ -433,7 +446,7 @@ def build_mars():
             )),
             # Altiplanos rocosos
             cond(biome_is("mars_highlands"), seq(
-                cond(STEEP, put(block("minecraft:red_terracotta"))),
+                cond(STEEP, put(block(rl("martian_rock")))),      # 1.0.5: la roca de Marte asoma en las laderas
                 cond(ON_FLOOR, seq(
                     cond(noise_band("minecraft:surface", 0.3, 2.0), put(red_sand)),
                     put(block("minecraft:red_terracotta")),
@@ -452,7 +465,7 @@ def build_mars():
     )
 
     noise_settings(P, router,
-                   default_block=block("minecraft:stone"),
+                   default_block=block(rl("martian_rock")),
                    default_fluid=block("minecraft:water", level=0),
                    sea_level=-64,          # sin océanos: las cuencas quedan secas
                    aquifers=False,
@@ -707,12 +720,14 @@ def build_ignis():
     smooth_basalt = block("minecraft:smooth_basalt")
     blackstone = block("minecraft:blackstone")
     magma = block("minecraft:magma_block")
+    crust = block(rl("ignis_crust"))          # 1.0.5: corteza de lava (RockBlocks)
+    ignis_rock = block(rl("ignis_rock"))
     surface = seq(
         BEDROCK_FLOOR,
         cond(ABOVE_PRELIM, seq(
             cond(biome_is("ignis_lava_sea"), seq(
                 cond(ON_FLOOR, put(magma)),
-                cond(DEEP_UNDER_FLOOR, put(blackstone)),
+                cond(DEEP_UNDER_FLOOR, put(ignis_rock)),
             )),
             cond(biome_is("ignis_sulfur_fields"), seq(
                 cond(ON_FLOOR, seq(
@@ -724,12 +739,15 @@ def build_ignis():
             )),
             cond(biome_is("ignis_volcanic_peaks"), seq(
                 cond(STEEP, put(basalt)),
-                cond(ON_FLOOR, put(blackstone)),
+                cond(ON_FLOOR, seq(
+                    cond(noise_band("minecraft:gravel", 0.25, 2.0), put(crust)),
+                    put(ignis_rock),
+                )),
                 cond(DEEP_UNDER_FLOOR, put(basalt)),
             )),
             # llanuras de ceniza (por defecto)
             cond(ON_FLOOR, seq(
-                cond(noise_band("minecraft:gravel", 0.3, 2.0), put(magma)),
+                cond(noise_band("minecraft:gravel", 0.3, 2.0), put(crust)),
                 put(smooth_basalt),
             )),
             cond(DEEP_UNDER_FLOOR, put(basalt)),
@@ -1726,6 +1744,13 @@ def build_armor():
     LANG_EN[f"{T}.set"] = "Full set: immune to Mars dust storms."
     LANG_ES[f"{T}.set"] = "Traje completo: inmune a las tormentas de arena de Marte."
 
+    # 1.0.5: oxígeno en las pecheras (cubeta de oxígeno de Create Deep Seas)
+    LANG_EN[f"tooltip.{NS}.suit.tanks"] = "Two tanks: lava for flight, oxygen for the helmet's air."
+    LANG_ES[f"tooltip.{NS}.suit.tanks"] = "Dos depósitos: lava para volar y oxígeno para el aire del casco."
+    LANG_EN[f"tooltip.{NS}.suit.lava"] = "Lava: %s / %s mB"
+    LANG_ES[f"tooltip.{NS}.suit.lava"] = "Lava: %s / %s mB"
+    LANG_EN[f"tooltip.{NS}.suit.oxygen_level"] = "Oxygen: %s / %s mB"
+    LANG_ES[f"tooltip.{NS}.suit.oxygen_level"] = "Oxígeno: %s / %s mB"
     T = f"tooltip.{NS}.glacial"
     LANG_EN[f"{T}.helmet"] = LANG_EN[f"tooltip.{NS}.impact.helmet"]
     LANG_ES[f"{T}.helmet"] = LANG_ES[f"tooltip.{NS}.impact.helmet"]
@@ -1813,6 +1838,255 @@ def build_armor_recipes():
     data("recipe/pressing/lead_sheet", {"type": "create:pressing", "ingredients": [{"tag": "c:ingots/lead"}],
                                         "results": [{"id": rl("lead_sheet")}]})
     write("data/c/tags/item/plates/lead.json", {"replace": False, "values": [rl("lead_sheet")]})
+
+
+def build_oxylite():
+    """Oxilita (mineral de los mundos secos) y extractor de oxígeno (1.0.5): ver oxygen/OxygenExtractor.java."""
+    sys.path.insert(0, DESIGNS)
+    import oxylite_tex as OT
+    for tex in OT.ALL:
+        if "oxygen_extractor" in tex:
+            continue   # el extractor lleva modelo 3D con su propio atlas
+        write_bytes(f"assets/{NS}/textures/{tex}.png", OT.png(tex))
+    # modelos y estados
+    for ore in ("oxylite_ore", "dark_oxylite_ore"):
+        write(f"assets/{NS}/models/block/{ore}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": rl(f"block/{ore}")}})
+        write(f"assets/{NS}/blockstates/{ore}.json", {"variants": {"": {"model": rl(f"block/{ore}")}}})
+        write(f"assets/{NS}/models/item/{ore}.json", {"parent": rl(f"block/{ore}")})
+    write(f"assets/{NS}/models/item/raw_oxylite.json", {"parent": "minecraft:item/generated", "textures": {"layer0": rl("item/raw_oxylite")}})
+    # extractor: modelo 3D de cajas (tools/designs/oxygen_models.py), vertical; el estado de eje lo gira
+    write_bytes(f"assets/{NS}/textures/block/oxygen_extractor_3d.png", open(os.path.join(DESIGNS, "oxygen_extractor_3d.png"), "rb").read())
+    with open(os.path.join(DESIGNS, "oxygen_extractor_3d_block.json"), encoding="utf-8") as fh:
+        write(f"assets/{NS}/models/block/oxygen_extractor.json", json.load(fh))
+    with open(os.path.join(DESIGNS, "oxygen_extractor_3d_item.json"), encoding="utf-8") as fh:
+        write(f"assets/{NS}/models/item/oxygen_extractor.json", json.load(fh))
+    write(f"assets/{NS}/blockstates/oxygen_extractor.json", {"variants": {
+        "axis=y": {"model": rl("block/oxygen_extractor")},
+        "axis=x": {"model": rl("block/oxygen_extractor"), "x": 90, "y": 90},
+        "axis=z": {"model": rl("block/oxygen_extractor"), "x": 90}}})
+    # botines: la mena suelta oxilita (1-3, con Fortuna); con toque de seda se queda como bloque
+    for ore in ("oxylite_ore", "dark_oxylite_ore"):
+        data(f"loot_table/blocks/{ore}", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{
+            "type": "minecraft:alternatives", "children": [
+                {"type": "minecraft:item", "name": rl(ore), "conditions": [{"condition": "minecraft:match_tool", "predicate": {
+                    "predicates": {"minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}]},
+                {"type": "minecraft:item", "name": rl("raw_oxylite"), "functions": [
+                    {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}},
+                    {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"},
+                    {"function": "minecraft:explosion_decay"}]}]}]}]})
+        tag_add("data/minecraft/tags/block/mineable/pickaxe.json", rl(ore))
+        tag_add("data/minecraft/tags/block/needs_stone_tool.json", rl(ore))
+    data("loot_table/blocks/oxygen_extractor", {"type": "minecraft:block", "pools": [{
+        "rolls": 1, "entries": [{"type": "minecraft:item", "name": rl("oxygen_extractor")}],
+        "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    tag_add("data/minecraft/tags/block/mineable/pickaxe.json", rl("oxygen_extractor"))
+    tag_add("data/minecraft/tags/block/needs_stone_tool.json", rl("oxygen_extractor"))
+    tag_add("data/create/tags/block/wrench_pickup.json", rl("oxygen_extractor"))
+    data("recipe/oxygen_extractor", {
+        "type": "minecraft:crafting_shapeless", "category": "misc",
+        "ingredients": [{"item": "create:copper_casing"}, {"item": "create:fluid_tank"}, {"item": "create:cogwheel"}],
+        "result": {"id": rl("oxygen_extractor"), "count": 1}})
+    # mundos: la mena sustituye a la roca de cada mundo seco
+    light = [rl("velo_rock"), rl("titan_ice_rock"), rl("ferra_rock"), "minecraft:stone"] + \
+        [{"id": f"rocketnautics:{b}", "required": False} for b in
+         ("lunar_rock", "lunar_fragmented_rock", "lunar_regolith", "lunar_shattered_regolith")]
+    dark = ["minecraft:blackstone", rl("fulgor_basalt"), {"id": "rocketnautics:lunar_aged_basalt", "required": False}]
+    data("tags/block/oxylite_hosts_light", {"replace": False, "values": light})
+    data("tags/block/oxylite_hosts_dark", {"replace": False, "values": dark})
+    data("worldgen/configured_feature/oxylite/ore", {"type": "minecraft:ore", "config": {
+        "size": 9, "discard_chance_on_air_exposure": 0.25,
+        "targets": [
+            {"target": {"predicate_type": "minecraft:tag_match", "tag": f"{NS}:oxylite_hosts_light"}, "state": {"Name": rl("oxylite_ore")}},
+            {"target": {"predicate_type": "minecraft:tag_match", "tag": f"{NS}:oxylite_hosts_dark"}, "state": {"Name": rl("dark_oxylite_ore")}}]}})
+    data("worldgen/placed_feature/oxylite/ore", {"feature": rl("oxylite/ore"), "placement": [
+        {"type": "minecraft:count", "count": 12}, {"type": "minecraft:in_square"},
+        {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": -60},
+                                                       "max_inclusive": {"absolute": 120}}},
+        {"type": "minecraft:biome"}]})
+    dry = ["ignis_ash_plains", "ignis_lava_sea", "ignis_sulfur_fields", "ignis_volcanic_peaks",
+           "venus_basalt_plains", "venus_dark_plains", "venus_shield_volcanoes", "venus_tesserae",
+           "ice_crystal_peaks", "ice_frozen_sea", "ice_glacier", "ice_spires",
+           "titan_dunes", "titan_ice_highlands", "titan_methane_lake", "titan_methane_shore", "titan_tholin_plains",
+           "mars_basin", "mars_canyons", "mars_dunes", "mars_highlands", "mars_polar_cap",
+           "velo_craters", "velo_crystal_fields", "velo_dunes", "velo_dust_plains",
+           "fulgor_ash_flats", "fulgor_basalt_plains", "fulgor_fulgurite_fields", "fulgor_spires",
+           "ferra_canyons", "ferra_copper_pools", "ferra_iron_chimneys", "ferra_rust_plains"]
+    data("tags/worldgen/biome/oxylite_biomes", {"replace": False, "values": [rl(b) for b in dry] + [
+        {"id": f"#rocketnautics:{t}", "required": False} for t in ("lunar_highlands", "lunar_maria", "lunar_chasm")]})
+    data("neoforge/biome_modifier/oxylite_ores", {
+        "type": "neoforge:add_features", "biomes": f"#{NS}:oxylite_biomes",
+        "features": [rl("oxylite/ore")], "step": "underground_ores"})
+    # textos
+    for key, en, es in [
+            (f"block.{NS}.oxylite_ore", "Oxylite Ore", "Mena de oxilita"),
+            (f"block.{NS}.dark_oxylite_ore", "Dark Oxylite Ore", "Mena oscura de oxilita"),
+            (f"item.{NS}.raw_oxylite", "Raw Oxylite", "Oxilita en bruto"),
+            (f"block.{NS}.oxygen_extractor", "Oxygen Extractor", "Extractor de oxígeno"),
+            (f"tooltip.{NS}.oxygen_extractor.mode_oxygen", "Mode: oxygen", "Modo: oxígeno"),
+            (f"tooltip.{NS}.oxygen_extractor.mode_water", "Mode: water", "Modo: agua"),
+            (f"tooltip.{NS}.oxygen_extractor.oxylite", "Oxylite: %s", "Oxilita: %s"),
+            (f"tooltip.{NS}.oxygen_extractor.tank", "Output: %s / %s mB", "Salida: %s / %s mB"),
+            (f"tooltip.{NS}.oxygen_extractor.slow", "Needs %s RPM or more", "Necesita %s RPM o más"),
+            (f"message.{NS}.extractor_oxygen", "Extractor set to oxygen", "Extractor en modo oxígeno"),
+            (f"message.{NS}.extractor_water", "Extractor set to water", "Extractor en modo agua"),
+            (f"message.{NS}.extractor_not_empty", "Empty the output tank first", "Vacía antes el depósito de salida")]:
+        LANG_EN[key] = en
+        LANG_ES[key] = es
+
+
+def build_oxygen_distributor():
+    """Distribuidor de oxígeno para bases fijas (1.0.5): ver oxygen/OxygenDetector.java (id oxygen_distributor; antes
+    oxygen_detector). El modelo 3D sale de tools/designs/oxygen_models.py."""
+    name = "oxygen_distributor"
+    for state in ("off", "on"):
+        write_bytes(f"assets/{NS}/textures/block/oxygen_distributor_3d_{state}.png",
+                    open(os.path.join(DESIGNS, f"oxygen_distributor_3d_{state}.png"), "rb").read())
+        with open(os.path.join(DESIGNS, f"oxygen_distributor_3d_{state}.json"), encoding="utf-8") as fh:
+            write(f"assets/{NS}/models/block/oxygen_distributor_{state}.json", json.load(fh))
+    with open(os.path.join(DESIGNS, "oxygen_distributor_3d_item.json"), encoding="utf-8") as fh:
+        write(f"assets/{NS}/models/item/{name}.json", json.load(fh))
+    write(f"assets/{NS}/blockstates/{name}.json", {"variants": {
+        "lit=false": {"model": rl("block/oxygen_distributor_off")}, "lit=true": {"model": rl("block/oxygen_distributor_on")}}})
+    data(f"loot_table/blocks/{name}", {"type": "minecraft:block", "pools": [{
+        "rolls": 1, "entries": [{"type": "minecraft:item", "name": rl(name)}],
+        "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    tag_add("data/minecraft/tags/block/mineable/pickaxe.json", rl(name))
+    tag_add("data/minecraft/tags/block/needs_stone_tool.json", rl(name))
+    tag_add("data/create/tags/block/wrench_pickup.json", rl(name))
+    data(f"recipe/{name}", {
+        "type": "minecraft:crafting_shaped", "category": "redstone",
+        "pattern": ["ICI", "GBG", "IRI"],
+        "key": {"I": {"item": "minecraft:iron_ingot"}, "C": {"item": "minecraft:copper_ingot"},
+                "G": {"item": "minecraft:glass"}, "B": {"item": "minecraft:bucket"}, "R": {"item": "minecraft:redstone"}},
+        "result": {"id": rl(name), "count": 1}})
+    LANG_EN[f"block.{NS}.{name}"] = "Oxygen Distributor"
+    LANG_ES[f"block.{NS}.{name}"] = "Distribuidor de oxígeno"
+    T_ = f"tooltip.{NS}.{name}."
+    for key, en, es in [
+            ("title", "Oxygen Distributor", "Distribuidor de oxígeno"),
+            ("tank", "Oxygen: %s / %s mB", "Oxígeno: %s / %s mB"),
+            ("on", "Sealed room with air", "Habitación cerrada con aire"),
+            ("off", "No air: open room or empty tank", "Sin aire: habitación abierta o depósito vacío")]:
+        LANG_EN[T_ + key] = en
+        LANG_ES[T_ + key] = es
+
+
+def build_rock_families():
+    """Rocas de Marte e Ignis (1.0.5): bloques de rocks/RockBlocks.java. Texturas de tools/designs/rock_families.py."""
+    B = rl
+    ROCKS = os.path.join(DESIGNS, "rocks")
+    for f in sorted(os.listdir(ROCKS)):
+        write_bytes(f"assets/{NS}/textures/block/{f}", open(os.path.join(ROCKS, f), "rb").read())
+
+    def lang(n, en, es):
+        LANG_EN[f"block.{NS}.{n}"] = en
+        LANG_ES[f"block.{NS}.{n}"] = es
+
+    def model(n, parent, textures):
+        write(f"assets/{NS}/models/block/{n}.json", {"parent": parent, "textures": {k: rl(f"block/{v}") for k, v in textures.items()}})
+
+    def loot(n):
+        data(f"loot_table/blocks/{n}", {"type": "minecraft:block", "random_sequence": rl(f"blocks/{n}"), "pools": [{
+            "rolls": 1.0, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": B(n)}],
+            "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+
+    FAMILIES = [
+        # id base, nombre en, nombre es, prefijo de escaleras/losas
+        ("martian_rock", "Martian Rock", "Roca marciana", "martian_rock"),
+        ("martian_rock_bricks", "Martian Rock Bricks", "Ladrillos de roca marciana", "martian_rock_brick"),
+        ("polished_martian_rock", "Polished Martian Rock", "Roca marciana pulida", "polished_martian_rock"),
+        ("ignis_rock", "Ignis Rock", "Roca de Ignis", "ignis_rock"),
+        ("ignis_rock_bricks", "Ignis Rock Bricks", "Ladrillos de roca de Ignis", "ignis_rock_brick"),
+        ("polished_ignis_rock", "Polished Ignis Rock", "Roca de Ignis pulida", "polished_ignis_rock"),
+    ]
+    FACING_Y = {"east": 0, "south": 90, "west": 180, "north": 270}
+    shapes = {"straight": "", "inner_left": "_inner", "inner_right": "_inner", "outer_left": "_outer", "outer_right": "_outer"}
+    stair_ids, slab_ids, rocks = [], [], []
+    for base, en, es, prefix in FAMILIES:
+        model(base, "minecraft:block/cube_all", {"all": base})
+        write(f"assets/{NS}/blockstates/{base}.json", {"variants": {"": {"model": rl(f"block/{base}")}}})
+        write(f"assets/{NS}/models/item/{base}.json", {"parent": rl(f"block/{base}")})
+        lang(base, en, es)
+        loot(base)
+        rocks.append(B(base))
+        st_, sl_ = f"{prefix}_stairs", f"{prefix}_slab"
+        tx = {"bottom": base, "top": base, "side": base}
+        model(st_, "minecraft:block/stairs", tx)
+        model(st_ + "_inner", "minecraft:block/inner_stairs", tx)
+        model(st_ + "_outer", "minecraft:block/outer_stairs", tx)
+        var = {}
+        for facing, y0 in FACING_Y.items():
+            for half in ("bottom", "top"):
+                for shape, suffix in shapes.items():
+                    y = y0
+                    if shape in ("inner_left", "outer_left") and half == "bottom":
+                        y += 270
+                    if shape in ("inner_right", "outer_right") and half == "top":
+                        y += 90
+                    v = {"model": rl(f"block/{st_}{suffix}")}
+                    if half == "top":
+                        v["x"] = 180
+                    if y % 360:
+                        v["y"] = y % 360
+                    if "x" in v or "y" in v:
+                        v["uvlock"] = True
+                    var[f"facing={facing},half={half},shape={shape}"] = v
+        write(f"assets/{NS}/blockstates/{st_}.json", {"variants": var})
+        write(f"assets/{NS}/models/item/{st_}.json", {"parent": rl(f"block/{st_}")})
+        lang(st_, f"{en} Stairs", f"Escaleras de {es[0].lower() + es[1:]}")
+        loot(st_)
+        model(sl_, "minecraft:block/slab", tx)
+        model(sl_ + "_top", "minecraft:block/slab_top", tx)
+        write(f"assets/{NS}/blockstates/{sl_}.json", {"variants": {
+            "type=bottom": {"model": rl(f"block/{sl_}")}, "type=top": {"model": rl(f"block/{sl_}_top")},
+            "type=double": {"model": rl(f"block/{base}")}}})
+        write(f"assets/{NS}/models/item/{sl_}.json", {"parent": rl(f"block/{sl_}")})
+        lang(sl_, f"{en} Slab", f"Losa de {es[0].lower() + es[1:]}")
+        data(f"loot_table/blocks/{sl_}", {"type": "minecraft:block", "random_sequence": rl(f"blocks/{sl_}"), "pools": [{
+            "rolls": 1.0, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": B(sl_), "functions": [
+                {"function": "minecraft:set_count", "count": 2.0, "add": False, "conditions": [
+                    {"condition": "minecraft:block_state_property", "block": B(sl_), "properties": {"type": "double"}}]},
+                {"function": "minecraft:explosion_decay"}]}]}]})
+        data(f"recipe/rocks/{st_}", {"type": "minecraft:crafting_shaped", "category": "building", "pattern": ["#  ", "## ", "###"],
+                                     "key": {"#": {"item": B(base)}}, "result": {"id": B(st_), "count": 4}})
+        data(f"recipe/rocks/{sl_}", {"type": "minecraft:crafting_shaped", "category": "building", "pattern": ["###"],
+                                     "key": {"#": {"item": B(base)}}, "result": {"id": B(sl_), "count": 6}})
+        for out, cnt in ((st_, 1), (sl_, 2)):
+            data(f"recipe/rocks/{out}_from_{base}_stonecutting", {"type": "minecraft:stonecutting",
+                 "ingredient": {"item": B(base)}, "result": {"id": B(out), "count": cnt}})
+        stair_ids.append(B(st_))
+        slab_ids.append(B(sl_))
+    for out, ing, root in (("polished_martian_rock", "martian_rock", "martian_rock"), ("martian_rock_bricks", "polished_martian_rock", "martian_rock"),
+                           ("polished_ignis_rock", "ignis_rock", "ignis_rock"), ("ignis_rock_bricks", "polished_ignis_rock", "ignis_rock")):
+        data(f"recipe/rocks/{out}", {"type": "minecraft:crafting_shaped", "category": "building", "pattern": ["##", "##"],
+                                     "key": {"#": {"item": B(ing)}}, "result": {"id": B(out), "count": 4}})
+        data(f"recipe/rocks/{out}_stonecutting", {"type": "minecraft:stonecutting", "ingredient": {"item": B(root)},
+                                                  "result": {"id": B(out), "count": 1}})
+    # corteza de lava de Ignis: tres dibujos y cuatro giros, al azar
+    n = "ignis_crust"
+    for i in range(3):
+        model(f"{n}_{i}", "minecraft:block/cube_all", {"all": f"{n}_{i}"})
+    write(f"assets/{NS}/blockstates/{n}.json", {"variants": {"": [
+        dict(model=rl(f"block/{n}_{i}"), **({"y": y} if y else {})) for i in range(3) for y in (0, 90, 180, 270)]}})
+    write(f"assets/{NS}/models/item/{n}.json", {"parent": rl(f"block/{n}_0")})
+    lang(n, "Ignis Crust", "Corteza de Ignis")
+    loot(n)
+    rocks.append(B(n))
+    # etiquetas
+    def tag(kind, tagname, values):
+        for v in values:
+            tag_add(f"data/{tagname.split(':')[0]}/tags/{kind}/{tagname.split(':')[1]}.json", v)
+    tag("block", "minecraft:mineable/pickaxe", rocks + stair_ids + slab_ids)
+    tag("block", "minecraft:base_stone_overworld", [B("martian_rock")])
+    tag("block", "minecraft:stone_ore_replaceables", [B("martian_rock")])       # para que las menas de Marte nazcan en su roca
+    tag("block", "minecraft:overworld_carver_replaceables", [B("martian_rock")])
+    tag("block", "minecraft:base_stone_nether", [B("ignis_rock"), B("ignis_crust")])
+    tag("block", "minecraft:nether_carver_replaceables", [B("ignis_rock"), B("ignis_crust")])
+    for kind_ in ("block", "item"):
+        tag(kind_, "minecraft:stairs", stair_ids)
+        tag(kind_, "minecraft:slabs", slab_ids)
+    tag("item", "minecraft:stone_crafting_materials", [B("martian_rock"), B("ignis_rock")])
+    tag("item", "minecraft:stone_tool_materials", [B("martian_rock"), B("ignis_rock")])
 
 
 def build_inertial_dampener():
@@ -5378,7 +5652,7 @@ side="BOTH"
         "compatibilityLevel": "JAVA_21",
         "plugin": "dev.antme08.planetaryexpansion.PlanetaryMixinPlugin",
         "mixins": ["CreateWindmillBearingMixin", "BearingContraptionSailMixin", "AsteroidSpawnerMixin", "GlobalSpacePhysicsMixin", "SableRemovalMassGuardMixin", "SablePhysicsRemovalMassGuardMixin", "VenusWaterMixin", "EntityGravityMixin", "DeepSpaceThrustMixin", "DiverPressureMixin", "DiverPressureAccessor", "ThalassaFluidPickerMixin", "SableSnatchPointerMixin", "BedBlockMixin", "SpaceBedNaturalMixin", "IceWorldAquiferMixin", "PlanetWeatherMixin", "RocketFuelPropertiesMixin", "DeepSpacePositionFreezeMixin", "SpaceTransitionLaunchMixin", "SubLevelTemplateHeightMixin", "SubLevelWarperEntityMixin", "BlockEntityRegistryIdsMixin"],
-        "client": ["HologramTableRendererMixin", "HologramLineStripMixin", "JetpackLayerMixin", "AirlessStarsMixin", "SpaceStarsCullMixin", "UniverseSkyMixin", "PlanetSkyColorMixin", "UniverseUnderwaterMixin", "NightSunMixin", "StarTintMixin", "SaturnRingsMixin"],
+        "client": ["HologramTableRendererMixin", "HologramLineStripMixin", "JetpackLayerMixin", "AirlessStarsMixin", "SpaceStarsCullMixin", "UniverseSkyMixin", "PlanetSkyColorMixin", "UniverseUnderwaterMixin", "NightSunMixin", "StarTintMixin", "SaturnRingsMixin", "PlanetCapsMixin"],
         "injectors": {"defaultRequire": 1},
     })
     write("pack.mcmeta", {"pack": {"description": "Cosmonautics: Planetary Expansion", "pack_format": 34}})
@@ -5806,6 +6080,9 @@ if __name__ == "__main__":
     build_survival_kits()
     build_gravity_generator()
     build_inertial_dampener()
+    build_oxygen_distributor()  # 1.0.5
+    build_rock_families()  # 1.0.5: rocas de Marte e Ignis
+    build_oxylite()  # 1.0.5
     build_warp()
     build_advancements()
     build_structures()
