@@ -118,6 +118,8 @@ public final class ShipSwimmers {
     }
 
     /** Criaturas y objetos que están cambiando de dimensión con su nave: nave nueva y su sitio en ella. */
+    private static int diagnostics;
+    private static int arrivalLogs;
     private record Arrival(java.util.UUID ship, Vec3 pos, long deadline) {}
     private static final java.util.Map<java.util.UUID, Arrival> ARRIVING = new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -132,6 +134,13 @@ public final class ShipSwimmers {
         if (oldShip == null || map == null || entity instanceof net.minecraft.world.entity.player.Player) return;
         if (!(entity instanceof net.minecraft.world.entity.LivingEntity) && !(entity instanceof net.minecraft.world.entity.item.ItemEntity)) return;
         try {
+            if (diagnostics < 60 && entity instanceof net.minecraft.world.entity.LivingEntity) {
+                diagnostics++;
+                Vec3 l0 = oldShip.logicalPose().transformPositionInverse(entity.position().add(0, entity.getBbHeight() / 2.0, 0));
+                PlanetaryExpansion.LOGGER.info("[Naves] criatura que viaja: {} ({}), dentro de la nave={}, pasajera={}, apuntada={}",
+                        entity.getType().builtInRegistryHolder().key().location(), entity.getUUID().toString().substring(0, 8),
+                        insideBounds(oldShip, l0, 0.5), entity.isPassenger(), map.get(oldShip.getUniqueId()) != null);
+            }
             Swim s = entity instanceof Mob m ? SWIM.get(m) : null;
             Vec3 local = s != null && s.ship == oldShip ? s.pos
                     : oldShip.logicalPose().transformPositionInverse(entity.position().add(0, entity.getBbHeight() / 2.0, 0));
@@ -155,6 +164,8 @@ public final class ShipSwimmers {
         if (a == null) return false;
         if (e.level().getGameTime() > a.deadline()) {
             ARRIVING.remove(e.getUUID());
+            if (arrivalLogs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] criatura {} ({}): venció el plazo de llegada sin poder colocarla en su nave (y={})",
+                    e.getType().builtInRegistryHolder().key().location(), e.getUUID().toString().substring(0, 8), String.format("%.0f", e.getY()));
             return false;
         }
         SubLevel ship;
@@ -165,6 +176,8 @@ public final class ShipSwimmers {
         }
         if (ship == null || !e.level().isLoaded(BlockPos.containing(a.pos()))) return false;   // aún no está: se espera
         ARRIVING.remove(e.getUUID());
+        if (arrivalLogs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] criatura {} ({}) colocada en su nave tras llegar (estaba en y={})",
+                e.getType().builtInRegistryHolder().key().location(), e.getUUID().toString().substring(0, 8), String.format("%.0f", e.getY()));
         e.setPos(ship.logicalPose().transformPosition(a.pos()).subtract(0, e.getBbHeight() / 2.0, 0));
         e.setDeltaMovement(Vec3.ZERO);
         e.fallDistance = 0;

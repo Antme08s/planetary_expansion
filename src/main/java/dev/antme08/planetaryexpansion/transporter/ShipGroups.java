@@ -111,6 +111,27 @@ public final class ShipGroups {
         if (log && group.size() > 1) {
             PlanetaryExpansion.LOGGER.info("[Naves] Viajan juntas {} naves ({} unidas, {} con imanes, {} cargadas juntas, {} encima o dentro de otra)",
                     group.size(), base.size() - 1, magnets, loaded, carried);
+            // 1.0.5.1 (diagnóstico): dónde estaba cada jugador cercano respecto a las naves del grupo en el momento de viajar
+            try {
+                for (net.minecraft.server.level.ServerPlayer pl : level.getServer() == null ? java.util.List.<net.minecraft.server.level.ServerPlayer>of()
+                        : level.getServer().getPlayerList().getPlayers()) {
+                    if (pl.level() != level) continue;
+                    double best = Double.MAX_VALUE;
+                    for (SubLevel g : group) {
+                        var b = g.boundingBox();
+                        double dx = Math.max(Math.max(b.minX() - pl.getX(), 0), pl.getX() - b.maxX());
+                        double dy = Math.max(Math.max(b.minY() - pl.getY(), 0), pl.getY() - b.maxY());
+                        double dz = Math.max(Math.max(b.minZ() - pl.getZ(), 0), pl.getZ() - b.maxZ());
+                        best = Math.min(best, Math.sqrt(dx * dx + dy * dy + dz * dz));
+                    }
+                    if (best < 60) {
+                        var trk = Sable.HELPER.getTrackingOrVehicleSubLevel(pl);
+                        PlanetaryExpansion.LOGGER.info("[Naves] jugador {} al viajar el grupo: a {} bloques de la caja de las naves, sobre una nave={}, sentado={}",
+                                pl.getName().getString(), String.format("%.1f", best), trk != null, pl.getVehicle() != null);
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
         }
         return magnets == 0 && carried == 0 && loaded == 0 ? base : group;
     }
