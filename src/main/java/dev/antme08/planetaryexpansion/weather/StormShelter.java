@@ -30,6 +30,11 @@ public final class StormShelter {
         sealedCheck = check;
     }
 
+    /** 1.0.5: varias fuentes de aire (naves de Deep Seas, detectores de oxígeno): vale cualquiera de ellas. */
+    public static synchronized void addSealedCheck(BiPredicate<Level, Vec3> check) {
+        sealedCheck = sealedCheck.or(check);
+    }
+
     /** Sin bloques que tapen el cielo justo encima (mismo criterio que la lluvia de Minecraft). */
     public static boolean underOpenSky(Level level, Vec3 pos) {
         BlockPos bp = BlockPos.containing(pos);

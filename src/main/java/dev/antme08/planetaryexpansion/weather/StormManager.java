@@ -267,9 +267,17 @@ public final class StormManager {
             if (!living && !(entity instanceof ItemEntity) && !(entity instanceof ExperienceOrb)
                     && !(entity instanceof FallingBlockEntity)) continue;
             if (!StormShelter.exposedToWind(entity)) continue;
+            // 1.0.5: una entidad en un chunk que no se actualiza (jugador lejos) no aplica rozamiento, así que la velocidad
+            // se acumulaba tick a tick y al volver chocaba contra todo; y las que están dentro de una estructura de Sable
+            // las mueve la estructura, no el viento
+            if (!level.isPositionEntityTicking(entity.blockPosition())) continue;
             double a = type.entityAccel * intensity * wind * gust * (living ? 1.0 : 0.6);
             Vec3 m = entity.getDeltaMovement();
-            entity.setDeltaMovement(m.x + dx * a, m.y, m.z + dz * a);
+            double nx = m.x + dx * a, nz = m.z + dz * a;
+            double h = Math.sqrt(nx * nx + nz * nz);
+            double max = 0.45;                                     // tope de velocidad horizontal por el viento (bloques/tick)
+            if (h > max) { nx *= max / h; nz *= max / h; }
+            entity.setDeltaMovement(nx, m.y, nz);
             entity.hasImpulse = true;
         }
     }
