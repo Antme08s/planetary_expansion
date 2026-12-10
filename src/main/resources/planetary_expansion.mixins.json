@@ -27,7 +27,8 @@
     "SpaceTransitionLaunchMixin",
     "SubLevelTemplateHeightMixin",
     "SubLevelWarperEntityMixin",
-    "BlockEntityRegistryIdsMixin"
+    "BlockEntityRegistryIdsMixin",
+    "RoomAirFlagsMixin"
   ],
   "client": [
     "HologramTableRendererMixin",
@@ -40,7 +41,8 @@
     "UniverseUnderwaterMixin",
     "NightSunMixin",
     "StarTintMixin",
-    "SaturnRingsMixin"
+    "SaturnRingsMixin",
+    "PlanetCapsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
