@@ -1,0 +1,77 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "t": "planetary_expansion:block/oxygen_extractor_3d",
+  "particle": "planetary_expansion:block/oxygen_extractor_3d"
+ },
+ "elements": [
+  {
+   "from": [
+    13.5,
+    5.5,
+    5.5
+   ],
+   "to": [
+    14.9,
+    10.5,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      5.0,
+      9.875,
+      5.125,
+      10.5625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      5.125,
+      9.875,
+      5.25,
+      10.5625
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      2.1875,
+      12.3125,
+      2.3125,
+      12.625
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      2.0625,
+      12.3125,
+      2.1875,
+      12.625
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      14.875,
+      11.8125,
+      15.5625,
+      12.125
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      12.3125,
+      0.6875,
+      12.625
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

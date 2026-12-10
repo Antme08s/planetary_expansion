@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "planetary_expansion:block/oxygen_distributor_off"
+    },
+    "lit=true": {
+      "model": "planetary_expansion:block/oxygen_distributor_on"
+    }
+  }
+}
