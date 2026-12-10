@@ -65,36 +65,7 @@
     ]
   },
   "planet_texture": {
-    "type": "biome_sampler",
-    "fallback_red": 215,
-    "fallback_green": 232,
-    "fallback_blue": 245,
-    "colors": [
-      {
-        "red": 150,
-        "green": 112,
-        "blue": 92,
-        "matching_biomes": [
-          "planetary_expansion:thalassa_lineae"
-        ],
-        "priority": 5
-      },
-      {
-        "red": 150,
-        "green": 190,
-        "blue": 238,
-        "matching_biomes": [
-          "planetary_expansion:thalassa_blue_ice_fields"
-        ]
-      },
-      {
-        "red": 222,
-        "green": 234,
-        "blue": 246,
-        "matching_biomes": [
-          "planetary_expansion:thalassa_ice_shell"
-        ]
-      }
-    ]
+    "type": "resloc",
+    "texture": "planetary_expansion:textures/planet/thalassa.png"
   }
 }

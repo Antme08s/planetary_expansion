@@ -40,56 +40,7 @@
     ]
   },
   "planet_texture": {
-    "type": "biome_sampler",
-    "fallback_red": 190,
-    "fallback_green": 95,
-    "fallback_blue": 55,
-    "colors": [
-      {
-        "red": 235,
-        "green": 235,
-        "blue": 240,
-        "matching_biomes": [
-          "planetary_expansion:mars_polar_cap"
-        ],
-        "priority": 10
-      },
-      {
-        "red": 150,
-        "green": 70,
-        "blue": 40,
-        "matching_biomes": [
-          "planetary_expansion:mars_canyons"
-        ],
-        "priority": 5
-      },
-      {
-        "red": 120,
-        "green": 75,
-        "blue": 55,
-        "matching_biomes": [
-          "planetary_expansion:mars_basin"
-        ],
-        "flags": [
-          "ocean"
-        ]
-      },
-      {
-        "red": 115,
-        "green": 50,
-        "blue": 32,
-        "matching_biomes": [
-          "planetary_expansion:mars_highlands"
-        ]
-      },
-      {
-        "red": 215,
-        "green": 122,
-        "blue": 70,
-        "matching_biomes": [
-          "planetary_expansion:mars_dunes"
-        ]
-      }
-    ]
+    "type": "resloc",
+    "texture": "planetary_expansion:textures/planet/mars.png"
   }
 }

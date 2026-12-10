@@ -64,47 +64,7 @@
     ]
   },
   "planet_texture": {
-    "type": "biome_sampler",
-    "fallback_red": 180,
-    "fallback_green": 90,
-    "fallback_blue": 48,
-    "colors": [
-      {
-        "red": 196,
-        "green": 98,
-        "blue": 52,
-        "matching_biomes": [
-          "planetary_expansion:ferra_rust_plains"
-        ]
-      },
-      {
-        "red": 150,
-        "green": 70,
-        "blue": 40,
-        "matching_biomes": [
-          "planetary_expansion:ferra_canyons"
-        ],
-        "priority": 5
-      },
-      {
-        "red": 84,
-        "green": 170,
-        "blue": 140,
-        "matching_biomes": [
-          "planetary_expansion:ferra_copper_pools"
-        ],
-        "flags": [
-          "ocean"
-        ]
-      },
-      {
-        "red": 120,
-        "green": 66,
-        "blue": 46,
-        "matching_biomes": [
-          "planetary_expansion:ferra_iron_chimneys"
-        ]
-      }
-    ]
+    "type": "resloc",
+    "texture": "planetary_expansion:textures/planet/ferra.png"
   }
 }

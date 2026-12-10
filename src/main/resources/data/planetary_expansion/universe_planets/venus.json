@@ -69,44 +69,7 @@
     ]
   },
   "planet_texture": {
-    "type": "biome_sampler",
-    "fallback_red": 214,
-    "fallback_green": 180,
-    "fallback_blue": 110,
-    "colors": [
-      {
-        "red": 110,
-        "green": 65,
-        "blue": 38,
-        "matching_biomes": [
-          "planetary_expansion:venus_shield_volcanoes"
-        ],
-        "priority": 5
-      },
-      {
-        "red": 232,
-        "green": 208,
-        "blue": 156,
-        "matching_biomes": [
-          "planetary_expansion:venus_tesserae"
-        ]
-      },
-      {
-        "red": 140,
-        "green": 100,
-        "blue": 62,
-        "matching_biomes": [
-          "planetary_expansion:venus_dark_plains"
-        ]
-      },
-      {
-        "red": 215,
-        "green": 175,
-        "blue": 105,
-        "matching_biomes": [
-          "planetary_expansion:venus_basalt_plains"
-        ]
-      }
-    ]
+    "type": "resloc",
+    "texture": "planetary_expansion:textures/planet/venus.png"
   }
 }

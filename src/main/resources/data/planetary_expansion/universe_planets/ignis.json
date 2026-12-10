@@ -52,47 +52,7 @@
     ]
   },
   "planet_texture": {
-    "type": "biome_sampler",
-    "fallback_red": 200,
-    "fallback_green": 170,
-    "fallback_blue": 60,
-    "colors": [
-      {
-        "red": 255,
-        "green": 110,
-        "blue": 20,
-        "matching_biomes": [
-          "planetary_expansion:ignis_lava_sea"
-        ],
-        "flags": [
-          "ocean"
-        ]
-      },
-      {
-        "red": 60,
-        "green": 45,
-        "blue": 40,
-        "matching_biomes": [
-          "planetary_expansion:ignis_volcanic_peaks"
-        ],
-        "priority": 5
-      },
-      {
-        "red": 225,
-        "green": 200,
-        "blue": 70,
-        "matching_biomes": [
-          "planetary_expansion:ignis_sulfur_fields"
-        ]
-      },
-      {
-        "red": 110,
-        "green": 100,
-        "blue": 90,
-        "matching_biomes": [
-          "planetary_expansion:ignis_ash_plains"
-        ]
-      }
-    ]
+    "type": "resloc",
+    "texture": "planetary_expansion:textures/planet/ignis.png"
   }
 }
