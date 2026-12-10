@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#planetary_expansion:oxylite_biomes",
+  "features": [
+    "planetary_expansion:oxylite/ore"
+  ],
+  "step": "underground_ores"
+}
