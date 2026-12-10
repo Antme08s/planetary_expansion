@@ -1,5 +1,6 @@
 package dev.antme08.planetaryexpansion.transporter;
 
+import dev.antme08.planetaryexpansion.DeepSeasOxygenCompat;
 import dev.antme08.planetaryexpansion.PlanetaryExpansion;
 import dev.egg.DimensionalSable;
 import dev.egg.registries.BlockEntityAccessor;
@@ -395,6 +396,7 @@ public final class ShipGroups {
     static void remapIds(CompoundTag tag, HashMap<UUID, DimensionalSable.Pair<UUID, Vec3i>> map) {
         if (tag == null) return;
         if (map == null || map.isEmpty()) return;
+        if (net.neoforged.fml.ModList.get().isLoaded("create_submarine")) DeepSeasOxygenCompat.noteTransfer(map);
         try {
             Map<UUID, UUID> ids = new HashMap<>();
             map.forEach((k, v) -> {
