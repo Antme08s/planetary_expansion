@@ -38,7 +38,7 @@ public final class DeepSeasOxygenCompat {
 
     /** Las naves con oxígeno de Deep Seas también protegen de los golpes de arena y del frío. */
     public static void installStormShelter() {
-        dev.antme08.planetaryexpansion.weather.StormShelter.setSealedCheck(DeepSeasOxygenCompat::sealed);
+        dev.antme08.planetaryexpansion.weather.StormShelter.addSealedCheck(DeepSeasOxygenCompat::sealed);
     }
 
     /**
@@ -54,10 +54,81 @@ public final class DeepSeasOxygenCompat {
         EnumSet<AtmosphereFlags> flags = GlobalSpacePhysicsHandler.getFlags(entity);
         if (flags == null || !flags.contains(AtmosphereFlags.DROWNING)) return;
 
-        if (sealed(entity.level(), entity.getEyePosition())) {
+        if (sealed(entity.level(), entity.getEyePosition()) || inGrace(entity)) {
             event.setCanBreathe(true);
         } else if (entity instanceof net.minecraft.server.level.ServerPlayer player) {
             report(player);
+        }
+    }
+
+    /** ¿Está el jugador dentro de una nave con oxígeno de Deep Seas (o de una recién llegada que aún se está calculando)? */
+    public static boolean breathableShip(LivingEntity entity) {
+        return sealed(entity.level(), entity.getEyePosition()) || inGrace(entity);
+    }
+
+    /** Plazo (ms) que se da a una nave recién llegada para que Deep Seas vuelva a calcular su oxígeno. */
+    private static final long GRACE_MS = 90_000L;
+    /** Nave nueva (tras un viaje de dimensión) → hasta cuándo (reloj real) se le da el beneficio de la duda. */
+    private static final Map<UUID, Long> GRACE = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<UUID, Long> GRACE_START = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * 1.0.5: al cambiar de dimensión la nave recibe una id nueva y Deep Seas guarda sus compartimentos por id, así que
+     * la nave llega "sin oxígeno" hasta que el difusor la vuelve a escanear: los animales de dentro se ahogaban en
+     * Cerulea nada más llegar. Si la nave de origen tenía algún compartimento con oxígeno, la nueva queda en periodo de
+     * gracia: sus ocupantes respiran dentro de ella hasta que Deep Seas la tenga calculada (o pasen 90 s). Se llama una
+     * vez por cada bloque movido (es barato y repetirlo no cambia nada).
+     */
+    public static void noteTransfer(Map<UUID, dev.egg.DimensionalSable.Pair<UUID, net.minecraft.core.Vec3i>> map) {
+        try {
+            if (map == null || map.isEmpty()) return;
+            long now = System.currentTimeMillis();
+            for (Map.Entry<UUID, dev.egg.DimensionalSable.Pair<UUID, net.minecraft.core.Vec3i>> e : map.entrySet()) {
+                if (e.getKey() == null || e.getValue() == null || e.getValue().first() == null) continue;
+                UUID fresh = e.getValue().first();
+                if (GRACE.containsKey(fresh) || !CompartmentTracker.hasAnySealed(e.getKey())) continue;
+                GRACE.put(fresh, now + GRACE_MS);
+                GRACE_START.put(fresh, now);
+                PlanetaryExpansion.LOGGER.info("[Oxígeno] la nave {} (antes {}) tenía oxígeno y viaja de dimensión: periodo de gracia hasta que Deep Seas la recalcule",
+                        fresh, e.getKey());
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static boolean inGrace(LivingEntity entity) {
+        if (GRACE.isEmpty()) return false;
+        try {
+            long now = System.currentTimeMillis();
+            Level level = entity.level();
+            Vec3 eye = entity.getEyePosition();
+            boolean inside = false;
+            for (Map.Entry<UUID, Long> e : GRACE.entrySet()) {
+                UUID id = e.getKey();
+                long started = GRACE_START.getOrDefault(id, now);
+                if (CompartmentTracker.hasAnySealed(id)) {
+                    GRACE.remove(id);
+                    GRACE_START.remove(id);
+                    PlanetaryExpansion.LOGGER.info("[Oxígeno] la nave {} ya tiene su oxígeno calculado, {} s después de llegar", id, (now - started) / 1000);
+                    continue;
+                }
+                if (now > e.getValue()) {
+                    GRACE.remove(id);
+                    GRACE_START.remove(id);
+                    PlanetaryExpansion.LOGGER.warn("[Oxígeno] la nave {} sigue sin oxígeno calculado tras {} s: se acaba el periodo de gracia", id, (now - started) / 1000);
+                    continue;
+                }
+                if (inside) continue;
+                var access = dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(level).getSubLevel(id);
+                if (access instanceof dev.ryanhcode.sable.sublevel.SubLevel sub && !sub.isRemoved()) {
+                    var b = sub.boundingBox();
+                    inside = eye.x >= b.minX() - 1 && eye.x <= b.maxX() + 1 && eye.y >= b.minY() - 1 && eye.y <= b.maxY() + 1
+                            && eye.z >= b.minZ() - 1 && eye.z <= b.maxZ() + 1;
+                }
+            }
+            return inside;
+        } catch (Throwable t) {
+            return false;
         }
     }
 

@@ -1,0 +1,78 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "t": "planetary_expansion:block/oxygen_extractor_3d",
+  "particle": "planetary_expansion:block/oxygen_extractor_3d"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    4,
+    14.7
+   ],
+   "to": [
+    16,
+    12,
+    14.9
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      13.0,
+      13.75,
+      14.0,
+      13.8125
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      14.0,
+      13.75,
+      15.0,
+      13.8125
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      9.25,
+      11.1875,
+      10.25,
+      11.6875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      8.25,
+      11.1875,
+      9.25,
+      11.6875
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      4.375,
+      11.8125,
+      4.4375,
+      12.3125
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      4.4375,
+      11.8125,
+      4.5,
+      12.3125
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:translucent"
+}

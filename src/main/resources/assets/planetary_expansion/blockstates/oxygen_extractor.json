@@ -1,0 +1,9727 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "y"
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_body"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_south"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_0"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_0"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_1"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_1"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_2"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_2"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_3"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_3"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_4"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_4"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_5"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_5"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_6"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_6"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_7"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_7"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_8"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_8"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_9"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_9"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_10"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_10"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_11"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_11"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_12"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_12"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_13"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_13"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_14"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_14"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_15"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_15"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_north"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_0"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_1"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_2"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_3"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_4"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_5"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_6"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_7"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_8"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_9"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_10"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_11"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_12"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_13"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_14"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_15"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_east"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_0"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_1"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_2"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_3"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_4"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_5"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_6"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_7"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_8"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_9"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_10"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_11"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_12"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_13"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_14"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_15"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_west"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_0"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_1"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_2"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_3"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_4"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_5"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_6"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_7"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_8"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_9"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_10"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_11"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_12"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_13"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_14"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_15"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_up"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_0"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_1"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_2"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_3"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_4"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_5"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_6"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_7"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_8"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_9"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_10"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_11"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_12"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_13"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_14"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_15"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_down"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_0"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_1"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_2"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_3"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_4"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_5"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_6"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_7"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_8"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_9"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_10"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_11"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_12"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_13"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_14"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "y"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_15"
+   }
+  },
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_body",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_south",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_0",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_0",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_1",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_1",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_2",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_2",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_3",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_3",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_4",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_4",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_5",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_5",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_6",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_6",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_7",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_7",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_8",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_8",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_9",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_9",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_10",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_10",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_11",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_11",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_12",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_12",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_13",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_13",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_14",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_14",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_15",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_15",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_north",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_0",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_1",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_2",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_3",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_4",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_5",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_6",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_7",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_8",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_9",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_10",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_11",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_12",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_13",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_14",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_15",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_east",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_0",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_1",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_2",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_3",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_4",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_5",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_6",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_7",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_8",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_9",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_10",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_11",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_12",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_13",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_14",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_15",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_west",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_0",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_1",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_2",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_3",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_4",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_5",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_6",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_7",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_8",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_9",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_10",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_11",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_12",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_13",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_14",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_15",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_up",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_0",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_1",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_2",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_3",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_4",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_5",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_6",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_7",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_8",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_9",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_10",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_11",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_12",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_13",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_14",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_15",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_down",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_0",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_1",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_2",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_3",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_4",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_5",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_6",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_7",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_8",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_9",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_10",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_11",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_12",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_13",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_14",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "x"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "north": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_15",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_body",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_south",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_0",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_0",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_3",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_3",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_4",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_4",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_5",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_5",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_6",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_6",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_7",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_7",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_8",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_8",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_9",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_9",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_10",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_10",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_11",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_11",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_12",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_12",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_13",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_13",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_14",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_14",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_south_15",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_glass_south_15",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_north",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_0",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_3",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_4",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_5",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_6",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_7",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_8",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_9",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_10",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_11",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_12",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_13",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_14",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_north_15",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_east",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_0",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_3",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_4",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_5",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_6",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_7",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_8",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_9",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_10",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_11",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_12",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_13",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_14",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_east_15",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_west",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_0",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_3",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_4",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_5",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_6",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_7",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_8",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_9",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_10",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_11",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_12",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_13",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_14",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_west_15",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_up",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_0",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_3",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_4",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_5",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_6",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_7",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_8",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_9",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_10",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_11",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_12",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_13",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_14",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "north": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_up_15",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_join_down",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_0",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_3",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_4",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_5",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_6",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_7",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_8",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_9",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_10",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "false"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_11",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_12",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "false"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_13",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_14",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "axis": "z"
+     },
+     {
+      "south": "false"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "down": "true"
+     },
+     {
+      "up": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "planetary_expansion:block/oxygen_extractor_cap_down_15",
+    "x": 90
+   }
+  }
+ ]
+}
