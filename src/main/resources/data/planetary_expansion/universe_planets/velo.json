@@ -52,44 +52,7 @@
     ]
   },
   "planet_texture": {
-    "type": "biome_sampler",
-    "fallback_red": 236,
-    "fallback_green": 236,
-    "fallback_blue": 244,
-    "colors": [
-      {
-        "red": 240,
-        "green": 240,
-        "blue": 248,
-        "matching_biomes": [
-          "planetary_expansion:velo_dust_plains"
-        ]
-      },
-      {
-        "red": 226,
-        "green": 226,
-        "blue": 238,
-        "matching_biomes": [
-          "planetary_expansion:velo_dunes"
-        ]
-      },
-      {
-        "red": 120,
-        "green": 196,
-        "blue": 245,
-        "matching_biomes": [
-          "planetary_expansion:velo_crystal_fields"
-        ],
-        "priority": 5
-      },
-      {
-        "red": 200,
-        "green": 202,
-        "blue": 216,
-        "matching_biomes": [
-          "planetary_expansion:velo_craters"
-        ]
-      }
-    ]
+    "type": "resloc",
+    "texture": "planetary_expansion:textures/planet/velo.png"
   }
 }

@@ -63,55 +63,7 @@
     ]
   },
   "planet_texture": {
-    "type": "biome_sampler",
-    "fallback_red": 190,
-    "fallback_green": 120,
-    "fallback_blue": 56,
-    "colors": [
-      {
-        "red": 196,
-        "green": 124,
-        "blue": 54,
-        "matching_biomes": [
-          "planetary_expansion:titan_dunes"
-        ]
-      },
-      {
-        "red": 156,
-        "green": 96,
-        "blue": 46,
-        "matching_biomes": [
-          "planetary_expansion:titan_tholin_plains"
-        ]
-      },
-      {
-        "red": 176,
-        "green": 150,
-        "blue": 128,
-        "matching_biomes": [
-          "planetary_expansion:titan_ice_highlands"
-        ],
-        "priority": 5
-      },
-      {
-        "red": 104,
-        "green": 74,
-        "blue": 48,
-        "matching_biomes": [
-          "planetary_expansion:titan_methane_shore"
-        ]
-      },
-      {
-        "red": 24,
-        "green": 64,
-        "blue": 76,
-        "matching_biomes": [
-          "planetary_expansion:titan_methane_lake"
-        ],
-        "flags": [
-          "ocean"
-        ]
-      }
-    ]
+    "type": "resloc",
+    "texture": "planetary_expansion:textures/planet/titan.png"
   }
 }

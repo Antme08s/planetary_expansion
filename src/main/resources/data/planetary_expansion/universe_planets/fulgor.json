@@ -63,44 +63,7 @@
     ]
   },
   "planet_texture": {
-    "type": "biome_sampler",
-    "fallback_red": 110,
-    "fallback_green": 104,
-    "fallback_blue": 140,
-    "colors": [
-      {
-        "red": 122,
-        "green": 116,
-        "blue": 150,
-        "matching_biomes": [
-          "planetary_expansion:fulgor_ash_flats"
-        ]
-      },
-      {
-        "red": 70,
-        "green": 74,
-        "blue": 104,
-        "matching_biomes": [
-          "planetary_expansion:fulgor_basalt_plains"
-        ]
-      },
-      {
-        "red": 48,
-        "green": 52,
-        "blue": 78,
-        "matching_biomes": [
-          "planetary_expansion:fulgor_spires"
-        ],
-        "priority": 5
-      },
-      {
-        "red": 190,
-        "green": 184,
-        "blue": 232,
-        "matching_biomes": [
-          "planetary_expansion:fulgor_fulgurite_fields"
-        ]
-      }
-    ]
+    "type": "resloc",
+    "texture": "planetary_expansion:textures/planet/fulgor.png"
   }
 }

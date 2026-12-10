@@ -26,5 +26,9 @@
         "slope": -0.0006
       }
     ]
+  },
+  "planet_texture": {
+    "type": "resloc",
+    "texture": "planetary_expansion:textures/planet/moon.png"
   }
 }

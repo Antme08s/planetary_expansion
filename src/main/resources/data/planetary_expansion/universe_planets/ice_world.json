@@ -44,47 +44,7 @@
     ]
   },
   "planet_texture": {
-    "type": "biome_sampler",
-    "fallback_red": 225,
-    "fallback_green": 235,
-    "fallback_blue": 245,
-    "colors": [
-      {
-        "red": 150,
-        "green": 195,
-        "blue": 230,
-        "matching_biomes": [
-          "planetary_expansion:ice_frozen_sea"
-        ],
-        "flags": [
-          "ocean"
-        ]
-      },
-      {
-        "red": 120,
-        "green": 175,
-        "blue": 235,
-        "matching_biomes": [
-          "planetary_expansion:ice_crystal_peaks"
-        ],
-        "priority": 5
-      },
-      {
-        "red": 140,
-        "green": 185,
-        "blue": 235,
-        "matching_biomes": [
-          "planetary_expansion:ice_spires"
-        ]
-      },
-      {
-        "red": 244,
-        "green": 247,
-        "blue": 251,
-        "matching_biomes": [
-          "planetary_expansion:ice_glacier"
-        ]
-      }
-    ]
+    "type": "resloc",
+    "texture": "planetary_expansion:textures/planet/ice_world.png"
   }
 }
