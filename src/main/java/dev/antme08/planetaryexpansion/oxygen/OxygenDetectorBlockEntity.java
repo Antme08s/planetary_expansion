@@ -35,6 +35,9 @@ public class OxygenDetectorBlockEntity extends BlockEntity implements IHaveGoggl
     };
 
     private OxygenRooms.Room room = OxygenRooms.Room.LEAKING;
+    /** Lo último que se apuntó en OxygenRooms (para no volver a apuntar cada segundo la misma habitación), y una casilla suya de muestra. */
+    private OxygenRooms.Room published;
+    private long publishedProbe;
     private int sinceScan = RESCAN_EVERY;
     private boolean active;
     private boolean lastLit;
@@ -77,7 +80,8 @@ public class OxygenDetectorBlockEntity extends BlockEntity implements IHaveGoggl
                 PlanetaryExpansion.LOGGER.info("[Oxígeno] detector en {}: habitación {} ({} bloques de aire)", pos,
                         scanned.sealed() ? "cerrada" : "abierta", scanned.cells().size());
             }
-            room = scanned;
+            // si la habitación es la misma, se conserva el objeto de antes: así se sabe que no hay que volver a apuntarla
+            if (!(scanned.sealed() == room.sealed() && scanned.cells().equals(room.cells()))) room = scanned;
         }
         boolean wasActive = active;
         if (room.sealed() && tank.getFluidAmount() > 0) {
@@ -88,7 +92,13 @@ public class OxygenDetectorBlockEntity extends BlockEntity implements IHaveGoggl
             active = false;
         }
         // Se anota (o se quita) la habitación; si no tiene oxígeno no cuenta como respirable
-        OxygenRooms.publish(level, pos, active ? room : OxygenRooms.Room.LEAKING);
+        // (1.0.5.1) solo se vuelve a apuntar si cambió, o si otro distribuidor de la misma habitación borró las casillas
+        OxygenRooms.Room want = active ? room : OxygenRooms.Room.LEAKING;
+        if (want != published || (want.sealed() && !OxygenRooms.isPublished(level, publishedProbe))) {
+            OxygenRooms.publish(level, pos, want);
+            published = want;
+            publishedProbe = want.sealed() && !want.cells().isEmpty() ? want.cells().iterator().nextLong() : 0L;
+        }
         if (active != wasActive) {
             PlanetaryExpansion.LOGGER.info("[Oxígeno] detector en {}: {} ({} bloques de aire, {} mB)", pos,
                     active ? "habitación con aire" : (room.sealed() ? "sin oxígeno en el depósito" : "habitación abierta"),
@@ -115,6 +125,7 @@ public class OxygenDetectorBlockEntity extends BlockEntity implements IHaveGoggl
     @Override
     public void setRemoved() {
         super.setRemoved();
+        published = null;
         if (level != null && !level.isClientSide) OxygenRooms.unpublish(level, worldPosition);
         else if (level != null) OxygenRooms.clientRemove(worldPosition);
     }
@@ -122,6 +133,7 @@ public class OxygenDetectorBlockEntity extends BlockEntity implements IHaveGoggl
     @Override
     public void onChunkUnloaded() {
         super.onChunkUnloaded();
+        published = null;
         if (level != null && !level.isClientSide) OxygenRooms.unpublish(level, worldPosition);
         else if (level != null) OxygenRooms.clientRemove(worldPosition);
     }

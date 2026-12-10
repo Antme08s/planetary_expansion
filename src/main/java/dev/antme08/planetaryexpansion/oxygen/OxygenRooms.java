@@ -95,6 +95,12 @@ public final class OxygenRooms {
         BY_DETECTOR.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(detector, room.cells());
     }
 
+    /** ¿Sigue apuntada esta casilla (de alguna habitación)? Sirve para saber si otro detector borró la habitación compartida. */
+    static boolean isPublished(Level level, long cell) {
+        Long2ObjectOpenHashMap<BlockPos> cells = BY_CELL.get(level.dimension());
+        return cells != null && cells.containsKey(cell);
+    }
+
     public static void unpublish(Level level, BlockPos detector) {
         Map<BlockPos, LongOpenHashSet> mine = BY_DETECTOR.get(level.dimension());
         if (mine == null) return;
