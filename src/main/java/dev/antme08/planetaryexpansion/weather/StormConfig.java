@@ -21,6 +21,7 @@ public final class StormConfig {
     public static final ModConfigSpec.DoubleValue ACID_RAIN_DAMAGE;
     public static final ModConfigSpec.BooleanValue ACID_CORROSION;
     public static final ModConfigSpec.BooleanValue ACID_LIGHTNING;
+    public static final ModConfigSpec.BooleanValue KEEP_MOBS_ON_SHIPS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -52,6 +53,11 @@ public final class StormConfig {
                 .define("acidRainCorrosion", true);
         ACID_LIGHTNING = b.comment("Lightning (visual only: no fire or damage) during severe acid rain")
                 .define("acidRainLightning", true);
+        b.pop();
+        b.comment("Ships").push("ships");
+        KEEP_MOBS_ON_SHIPS = b.comment("1.0.5.1: safety net. If a ship moves 1.5+ blocks in one tick and a mob that was standing on it"
+                        + " did not go with it, put the mob back at the same spot inside the ship")
+                .define("keepMobsOnFastShips", true);
         b.pop();
         SPEC = b.build();
     }
