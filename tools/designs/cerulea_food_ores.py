@@ -461,8 +461,8 @@ def _compose(rng, key):
     return cells
 
 
-def ore(rng, stone_img, colors, shape):
-    """Mineral sobre la piedra del planeta, incrustado en un hueco de la roca."""
+def ore_v1(rng, stone_img, colors, shape):
+    """Estilo 1.0.4 (vetas pequeñas), sustituido por ore_style.ore en 1.0.5. Se conserva por si se quiere volver."""
     img = stone_img.copy()
     px = img.load()
     tones = ore_tones(*colors)
@@ -494,10 +494,22 @@ def ore(rng, stone_img, colors, shape):
     return img
 
 
+def crystal_ore(rng, stone_img):
+    """Cristal cerúleo (1.0.5): silueta del paquete en azul cristal sobre la piedra del planeta."""
+    import ore_style
+    return ore_style.pack_named(rng, stone_img, "crystal")
+
+
+def ore(rng, stone_img, colors, shape):
+    """Mineral sobre la piedra del planeta (1.0.5: estilo de ore_style.py)."""
+    import ore_style
+    return ore_style.ore(rng, stone_img, colors, shape)
+
+
 CRYSTAL = [(230, 252, 255), (130, 218, 255), (76, 172, 236), (42, 112, 192), (24, 66, 138)]
 
 
-def crystal_ore(rng, stone_img):
+def crystal_ore_v1(rng, stone_img):
     """Cristal cerúleo como mineral de verdad: tres vetas de cristales tallados (rombos que se solapan, cada uno con
     su faceta de luz arriba a la izquierda, su faceta en sombra abajo a la derecha y una arista brillante) metidas en
     un hueco de la piedra con el borde en sombra, más una chispa suelta. Las vetas que se salen por un borde entran

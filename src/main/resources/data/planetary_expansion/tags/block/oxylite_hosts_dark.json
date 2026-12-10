@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:blackstone",
+    "planetary_expansion:fulgor_basalt",
+    {
+      "id": "rocketnautics:lunar_aged_basalt",
+      "required": false
+    }
+  ]
+}

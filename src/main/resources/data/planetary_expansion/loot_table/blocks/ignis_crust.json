@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "planetary_expansion:blocks/ignis_crust",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "planetary_expansion:ignis_crust"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

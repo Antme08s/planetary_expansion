@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 9,
+    "discard_chance_on_air_exposure": 0.25,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "planetary_expansion:oxylite_hosts_light"
+        },
+        "state": {
+          "Name": "planetary_expansion:oxylite_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "planetary_expansion:oxylite_hosts_dark"
+        },
+        "state": {
+          "Name": "planetary_expansion:dark_oxylite_ore"
+        }
+      }
+    ]
+  }
+}

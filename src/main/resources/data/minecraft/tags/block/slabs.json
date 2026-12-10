@@ -20,6 +20,12 @@
     "planetary_expansion:polished_titan_ice_rock_slab",
     "planetary_expansion:fulgor_basalt_slab",
     "planetary_expansion:fulgor_basalt_brick_slab",
-    "planetary_expansion:polished_fulgor_basalt_slab"
+    "planetary_expansion:polished_fulgor_basalt_slab",
+    "planetary_expansion:martian_rock_slab",
+    "planetary_expansion:martian_rock_brick_slab",
+    "planetary_expansion:polished_martian_rock_slab",
+    "planetary_expansion:ignis_rock_slab",
+    "planetary_expansion:ignis_rock_brick_slab",
+    "planetary_expansion:polished_ignis_rock_slab"
   ]
 }

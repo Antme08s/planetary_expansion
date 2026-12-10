@@ -451,7 +451,7 @@
                     "then_run": {
                       "type": "minecraft:block",
                       "result_state": {
-                        "Name": "minecraft:blackstone"
+                        "Name": "planetary_expansion:ignis_rock"
                       }
                     }
                   }
@@ -575,10 +575,30 @@
                       "secondary_depth_range": 0
                     },
                     "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "minecraft:blackstone"
-                      }
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:gravel",
+                            "min_threshold": 0.25,
+                            "max_threshold": 2.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "planetary_expansion:ignis_crust"
+                            }
+                          }
+                        },
+                        {
+                          "type": "minecraft:block",
+                          "result_state": {
+                            "Name": "planetary_expansion:ignis_rock"
+                          }
+                        }
+                      ]
                     }
                   },
                   {
@@ -626,7 +646,7 @@
                     "then_run": {
                       "type": "minecraft:block",
                       "result_state": {
-                        "Name": "minecraft:magma_block"
+                        "Name": "planetary_expansion:ignis_crust"
                       }
                     }
                   },

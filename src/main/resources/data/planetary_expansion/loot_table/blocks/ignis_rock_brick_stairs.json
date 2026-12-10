@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "planetary_expansion:blocks/ignis_rock_brick_stairs",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "planetary_expansion:ignis_rock_brick_stairs"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}
