@@ -1,0 +1,51 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "planetary_expansion:block/ignis_crust_0"
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_0",
+        "y": 90
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_0",
+        "y": 180
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_0",
+        "y": 270
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_1"
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_1",
+        "y": 90
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_1",
+        "y": 180
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_1",
+        "y": 270
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_2"
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_2",
+        "y": 90
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_2",
+        "y": 180
+      },
+      {
+        "model": "planetary_expansion:block/ignis_crust_2",
+        "y": 270
+      }
+    ]
+  }
+}

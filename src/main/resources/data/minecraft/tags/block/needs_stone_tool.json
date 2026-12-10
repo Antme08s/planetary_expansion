@@ -18,6 +18,10 @@
     "planetary_expansion:titan_coal_ore",
     "planetary_expansion:titan_sulfur_ore",
     "planetary_expansion:fulgor_copper_ore",
-    "planetary_expansion:fulgor_zinc_ore"
+    "planetary_expansion:fulgor_zinc_ore",
+    "planetary_expansion:oxygen_distributor",
+    "planetary_expansion:oxylite_ore",
+    "planetary_expansion:dark_oxylite_ore",
+    "planetary_expansion:oxygen_extractor"
   ]
 }

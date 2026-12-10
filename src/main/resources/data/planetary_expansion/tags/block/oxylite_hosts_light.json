@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "planetary_expansion:velo_rock",
+    "planetary_expansion:titan_ice_rock",
+    "planetary_expansion:ferra_rock",
+    "minecraft:stone",
+    {
+      "id": "rocketnautics:lunar_rock",
+      "required": false
+    },
+    {
+      "id": "rocketnautics:lunar_fragmented_rock",
+      "required": false
+    },
+    {
+      "id": "rocketnautics:lunar_regolith",
+      "required": false
+    },
+    {
+      "id": "rocketnautics:lunar_shattered_regolith",
+      "required": false
+    }
+  ]
+}
