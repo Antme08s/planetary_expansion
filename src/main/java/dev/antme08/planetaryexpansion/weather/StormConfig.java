@@ -21,6 +21,7 @@ public final class StormConfig {
     public static final ModConfigSpec.DoubleValue ACID_RAIN_DAMAGE;
     public static final ModConfigSpec.BooleanValue ACID_CORROSION;
     public static final ModConfigSpec.BooleanValue ACID_LIGHTNING;
+    public static final ModConfigSpec.BooleanValue FREEZE_ON_LOGOUT;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -52,6 +53,12 @@ public final class StormConfig {
                 .define("acidRainCorrosion", true);
         ACID_LIGHTNING = b.comment("Lightning (visual only: no fire or damage) during severe acid rain")
                 .define("acidRainLightning", true);
+        b.pop();
+        b.comment("Ships").push("ships");
+        FREEZE_ON_LOGOUT = b.comment("Freeze a ship in the air when a player on board disconnects, so it does not fall while nobody is flying it."
+                        + " Any player who comes back to the ship (not only the one who left) unfreezes it."
+                        + " Turn off on servers where players share ships")
+                .define("freezeShipOnLogout", true);
         b.pop();
         SPEC = b.build();
     }
