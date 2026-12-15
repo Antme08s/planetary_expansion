@@ -1,6 +1,6 @@
 package dev.antme08.planetaryexpansion.mixin;
 
-import dev.antme08.planetaryexpansion.transporter.ShipGroups;
+import dev.antme08.planetaryexpansion.transporter.ShipGroupsLegacy;
 import dev.egg.registries.BlockEntityRegistry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -110,7 +110,7 @@ public abstract class BlockEntityRegistryIdsMixin {
                         int[] now = tag.getIntArray(e.getKey());
                         if (now.length == 3 && !Arrays.equals(now, was)) {
                             tag.putIntArray("Source", now.clone());
-                            ShipGroups.remapIds(tag, info.moveInfo());
+                            ShipGroupsLegacy.remapIds(tag, info.moveInfo());
                             return;
                         }
                     }
@@ -123,6 +123,6 @@ public abstract class BlockEntityRegistryIdsMixin {
             }
         } catch (Throwable ignored) {
         }
-        ShipGroups.remapIds(tag, info == null ? null : info.moveInfo());
+        ShipGroupsLegacy.remapIds(tag, info == null ? null : info.moveInfo());
     }
 }

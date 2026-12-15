@@ -25,7 +25,7 @@ public abstract class SubLevelTemplateHeightMixin {
     @Inject(method = "load", at = @At("HEAD"), require = 0)
     private static void planetaryExpansion$alignHeights(ServerLevelPlot plot, CompoundTag tag, BlockEntityRegistry.MoveInfo info, CallbackInfo ci) {
         ShipHeightFix.align(plot, tag, info);
-        dev.antme08.planetaryexpansion.transporter.ShipGroups.moveRemnants(plot, info);
+        dev.antme08.planetaryexpansion.transporter.ShipGroupsLegacy.moveRemnants(plot, info);
         try {
             dev.antme08.planetaryexpansion.weather.StructureLoadGuard.arrived(plot.getSubLevel().getUniqueId());
         } catch (Throwable ignored) {
