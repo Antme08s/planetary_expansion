@@ -92,7 +92,7 @@ public class OxygenDetectorBlockEntity extends BlockEntity implements IHaveGoggl
             active = false;
         }
         // Se anota (o se quita) la habitación; si no tiene oxígeno no cuenta como respirable
-        // (1.0.5.2) solo se vuelve a apuntar si cambió, o si otro distribuidor de la misma habitación borró las casillas
+        // (1.0.5.3) solo se vuelve a apuntar si cambió, o si otro distribuidor de la misma habitación borró las casillas
         OxygenRooms.Room want = active ? room : OxygenRooms.Room.LEAKING;
         if (want != published || (want.sealed() && !OxygenRooms.isPublished(level, publishedProbe))) {
             OxygenRooms.publish(level, pos, want);

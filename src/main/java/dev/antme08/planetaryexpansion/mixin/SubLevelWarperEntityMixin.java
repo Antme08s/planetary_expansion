@@ -64,7 +64,7 @@ public abstract class SubLevelWarperEntityMixin {
     }
 
     /**
-     * 1.0.5.2: a quien viaja con la nave, a toda velocidad. Cosmonautics busca a los pasajeros con una caja del tamaño de
+     * 1.0.5.3: a quien viaja con la nave, a toda velocidad. Cosmonautics busca a los pasajeros con una caja del tamaño de
      * la nave (el margen que calcula se descarta en su código) y centrada en la posición de la nave, que no es el centro
      * de sus bloques. Al subir rápido (unos 90 bloques por segundo) los jugadores y las criaturas, que van un tick por
      * detrás de la nave, quedan fuera de esa caja: el jugador "cruza sin ir en ninguna nave" y los mobs se quedan en el

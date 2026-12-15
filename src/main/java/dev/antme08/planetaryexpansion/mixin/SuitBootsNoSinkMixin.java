@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * 1.0.5.2: las botas de los trajes del mod son "botas ancla" de Cosmonautics, que a su vez son botas de buzo de Create. Las
+ * 1.0.5.3: las botas de los trajes del mod son "botas ancla" de Cosmonautics, que a su vez son botas de buzo de Create. Las
  * botas de buzo hacen que te hundas en el agua y no puedas nadar hacia arriba (solo saltar desde el fondo). Por eso con el
  * traje puesto no se podía salir nadando del agua (se veía como un fallo del agua de las naves, pero pasaba en cualquier
  * agua). Aquí las botas de los trajes del mod dejan de hundir; el resto de lo que hacen las botas ancla no cambia.

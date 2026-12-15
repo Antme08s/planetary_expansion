@@ -51,13 +51,13 @@ public final class DeepSeasOxygenCompat {
         if (event.canBreathe()) return;
 
         LivingEntity entity = event.getEntity();
-        // 1.0.5.2: un pez dentro del agua no necesita aire de ninguna atmósfera: no se le quita (en los acuarios de las naves no
+        // 1.0.5.3: un pez dentro del agua no necesita aire de ninguna atmósfera: no se le quita (en los acuarios de las naves no
         // hay "aire" sellado que Deep Seas reconozca, y a gran altura se ahogaban).
         if (entity instanceof net.minecraft.world.entity.animal.WaterAnimal && entity.isInWaterOrBubble()) {
             event.setCanBreathe(true);
             return;
         }
-        // 1.0.5.2: a más de medio bloque por tick la criatura va un tick por detrás de la nave y su cabeza cae fuera del
+        // 1.0.5.3: a más de medio bloque por tick la criatura va un tick por detrás de la nave y su cabeza cae fuera del
         // compartimento sellado aunque vaya dentro (los animales se ahogaban al subir). Mientras la nave va rápida no se les quita el aire.
         if (!(entity instanceof net.minecraft.server.level.ServerPlayer) && !(entity instanceof net.minecraft.world.entity.player.Player)
                 && dev.antme08.planetaryexpansion.transporter.ShipDamageShield.fastShipSpeed(entity) >= dev.antme08.planetaryexpansion.transporter.ShipDamageShield.MIN_SPEED) {

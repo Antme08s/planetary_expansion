@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** 1.0.5.2 (diagnóstico): ver {@link SwimTrace}. */
+/** 1.0.5.3 (diagnóstico): ver {@link SwimTrace}. */
 @Mixin(Entity.class)
 public abstract class EntitySwimTraceMixin {
     @Shadow public abstract Vec3 getDeltaMovement();

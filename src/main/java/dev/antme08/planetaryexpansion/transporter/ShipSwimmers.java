@@ -115,7 +115,7 @@ public final class ShipSwimmers {
     }
 
     /**
-     * 1.0.5.2: Sable guarda la velocidad que una criatura "hereda" de la nave al chocar con ella y se la va sumando a su
+     * 1.0.5.3: Sable guarda la velocidad que una criatura "hereda" de la nave al chocar con ella y se la va sumando a su
      * posición con un poco de rozamiento. Con la nave a 2 bloques por tick, un pez recién soltado en el agua heredaba esa
      * velocidad y salía disparado fuera de la nave (hasta unos 10 bloques), donde Sable lo daba por perdido y moría.
      * Los peces ya se llevan fijados al agua de la nave, así que no necesitan esa velocidad.
@@ -174,7 +174,7 @@ public final class ShipSwimmers {
     private record Arrival(java.util.UUID ship, Vec3 pos, long deadline) {}
 
     /**
-     * 1.0.5.2: aldeanos normales que viajan en una nave. El mod MCA (Minecraft Comes Alive), al entrar un aldeano
+     * 1.0.5.3: aldeanos normales que viajan en una nave. El mod MCA (Minecraft Comes Alive), al entrar un aldeano
      * normal en la dimensión nueva, lo descarta y crea uno suyo en su sitio con otra identidad, así que la entrada de
      * {@link #ARRIVING} (por UUID) nunca coincidía y el aldeano se quedaba donde cayó, fuera de la nave. Aquí se
      * guarda aparte a los aldeanos normales que viajan y, cuando entra un aldeano de MCA, se le pasa la entrada.
@@ -236,7 +236,7 @@ public final class ShipSwimmers {
             Vec3 local = s != null && s.ship == oldShip ? s.pos
                     : oldShip.logicalPose().transformPositionInverse(entity.position().add(0, entity.getBbHeight() / 2.0, 0));
             if (s == null && !insideBounds(oldShip, local, 0.5)) {
-                // 1.0.5.2: a mucha velocidad la criatura va un tick por detrás de la nave: se mira con la pose anterior, y si
+                // 1.0.5.3: a mucha velocidad la criatura va un tick por detrás de la nave: se mira con la pose anterior, y si
                 // Sable la tenía apoyada en esta nave se la considera dentro (su sitio se ajusta a la caja de la nave).
                 Vec3 center = entity.position().add(0, entity.getBbHeight() / 2.0, 0);
                 Vec3 prev = oldShip.lastPose().transformPositionInverse(center);
@@ -253,7 +253,7 @@ public final class ShipSwimmers {
             var pair = map.get(oldShip.getUniqueId());
             if (pair == null || pair.first() == null || pair.second() == null) return;
             net.minecraft.core.Vec3i off = pair.second();
-            // 1.0.5.2: con 29 naves unidas, varias piezas (tuberías, patas...) tienen cajas que también contienen a la
+            // 1.0.5.3: con 29 naves unidas, varias piezas (tuberías, patas...) tienen cajas que también contienen a la
             // criatura, y la última llamada ganaba: el aldeano se apuntaba en una pieza pequeña y al llegar su sitio caía
             // dentro de una tubería o fuera del casco. Se queda con la nave que mejor la lleva: la que Sable tiene debajo,
             // y si no, aquella en cuya caja está más metida.
@@ -320,7 +320,7 @@ public final class ShipSwimmers {
     }
 
     /**
-     * 1.0.5.2: el sitio guardado de la criatura (centro, en coordenadas de la nave) puede haber quedado dentro de un
+     * 1.0.5.3: el sitio guardado de la criatura (centro, en coordenadas de la nave) puede haber quedado dentro de un
      * bloque, en una llama o sin suelo debajo (la criatura iba un tick por detrás de la nave, o la nave nueva no es
      * idéntica): se vio una oveja metida en una pared, otra muerta por fuego al llegar y un aldeano que cayó fuera de
      * la nave. Se busca el sitio libre, sin líquido ni fuego y con suelo, más cercano (hasta 4 bloques); si no hay
@@ -335,7 +335,7 @@ public final class ShipSwimmers {
             // Solo se corrige un bloque como mucho. Se prefiere subir y NUNCA se prefiere bajar: el sitio guardado puede quedar
             // un poco dentro del suelo, y si el suelo del casco es de un solo bloque, bajar deja a la criatura fuera de la
             // nave (un aldeano apareció así sin oxígeno). Además se prefiere un sitio con suelo debajo.
-            // 1.0.5.2: solo sitios dentro de la caja de la nave (pies y cabeza); un aldeano acabó 2 bloques por debajo del
+            // 1.0.5.3: solo sitios dentro de la caja de la nave (pies y cabeza); un aldeano acabó 2 bloques por debajo del
             // casco, sin aire, y la red de seguridad lo devolvía una y otra vez a ese mismo sitio de fuera. Se busca hasta
             // 3 bloques a los lados.
             for (int dy = -1; dy <= 3; dy++) {
@@ -409,7 +409,7 @@ public final class ShipSwimmers {
      * por agua) y además sigue a la nave cuando se mueve o gira.
      */
     /**
-     * 1.0.5.2: sitio del mundo que le toca a un punto de la nave (coordenadas de la nave) para el PRÓXIMO tick. Los peces se
+     * 1.0.5.3: sitio del mundo que le toca a un punto de la nave (coordenadas de la nave) para el PRÓXIMO tick. Los peces se
      * colocan al final del tick de la criatura, con la pose de la nave de ese momento; antes del siguiente tick la nave
      * ya se ha movido, y con ella a 2-4 bloques por tick el pez quedaba esa distancia atrás, fuera del agua y fuera del
      * casco (se le ve atravesar la nave, se quedaba sin aire y moría ahogado). Se le adelanta lo que se movió la nave

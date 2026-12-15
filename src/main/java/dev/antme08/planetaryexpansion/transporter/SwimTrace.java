@@ -5,7 +5,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 1.0.5.2 (diagnóstico del agua de las naves): mientras el jugador pulsa espacio en el agua de una nave, cada vez que algo
+ * 1.0.5.3 (diagnóstico del agua de las naves): mientras el jugador pulsa espacio en el agua de una nave, cada vez que algo
  * le cambia de golpe la velocidad vertical (más de 0,25 de un tirón) se anota quién lo ha hecho (los métodos por los que
  * se llegó). En los registros se veía que la velocidad pasaba de +0,2 a -0,45 dentro del mismo tick sin saber por qué.
  */

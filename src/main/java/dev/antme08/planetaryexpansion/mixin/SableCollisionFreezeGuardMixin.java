@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
- * 1.0.5.2: al cruzar de dimensión con un grupo de naves, el juego se quedó congelado 43 segundos justo después de que Sable
+ * 1.0.5.3: al cruzar de dimensión con un grupo de naves, el juego se quedó congelado 43 segundos justo después de que Sable
  * avisara 40 veces "Enormous local sub-level collision bounds, quitting". Para chocar con una nave, Sable recorre uno a uno
  * los bloques de la caja que cubre a la entidad entre la posición anterior de la nave y la actual, pasada a las coordenadas
  * de la nave. Cuando una nave salta muy lejos de golpe (al cambiar de dimensión, o cuando Cosmonautics la recoloca), esa

@@ -268,7 +268,7 @@ public final class StormManager {
                     && !(entity instanceof FallingBlockEntity)) continue;
             // 1.0.5: una entidad en un chunk que no se actualiza (jugador lejos) no aplica rozamiento, así que la velocidad
             // se acumulaba tick a tick y al volver chocaba contra todo; y las que están dentro de una estructura de Sable
-            // las mueve la estructura, no el viento. 1.0.5.2: esta comprobación (barata) va primero: la mayoría de las
+            // las mueve la estructura, no el viento. 1.0.5.3: esta comprobación (barata) va primero: la mayoría de las
             // entidades del nivel están lejos, y así no se calcula para ellas si están a cielo abierto ni si están en una nave.
             if (!level.isPositionEntityTicking(entity.blockPosition())) continue;
             if (!StormShelter.exposedToWind(entity)) continue;

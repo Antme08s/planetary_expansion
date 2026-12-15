@@ -32,7 +32,7 @@ public final class PlanetaryExpansion {
 
     public PlanetaryExpansion(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, StormConfig.SPEC);
-        container.registerConfig(ModConfig.Type.COMMON, Diag.SPEC); // 1.0.5.2: diagnóstico de naves (apagado por defecto)
+        container.registerConfig(ModConfig.Type.COMMON, Diag.SPEC); // 1.0.5.3: diagnóstico de naves (apagado por defecto)
 
         modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
                 .playToClient(StormSyncPayload.TYPE, StormSyncPayload.CODEC,

@@ -50,7 +50,7 @@ public final class StormShelter {
     }
 
     /**
-     * 1.0.5.2: las cajas de las estructuras se leen una vez por tick (y por hilo: el cliente y el servidor integrado corren
+     * 1.0.5.3: las cajas de las estructuras se leen una vez por tick (y por hilo: el cliente y el servidor integrado corren
      * aparte) en lugar de pedirle a Sable la lista completa por cada entidad que se pregunta, que en tormenta son todas.
      */
     private static final class ShipBoxes {

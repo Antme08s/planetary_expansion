@@ -152,7 +152,7 @@ public final class ShipTransferGuard {
     private static final Map<UUID, Good> GOOD = new HashMap<>();
 
     /**
-     * 1.0.5.2: un sitio (pies, coordenadas de la nave) está dentro de la nave si cae dentro de su caja, o hasta 3 bloques
+     * 1.0.5.3: un sitio (pies, coordenadas de la nave) está dentro de la nave si cae dentro de su caja, o hasta 3 bloques
      * por encima (sobre una cubierta abierta). Al bajar a un planeta el jugador se salía del casco, y como su sitio se
      * apuntaba allí donde estuviera (aunque fuera fuera), la ayuda lo mantenía flotando fuera de la nave, moviéndose con
      * ella, hasta que la nave se paró.
@@ -170,7 +170,7 @@ public final class ShipTransferGuard {
     private static final Map<UUID, Integer> ASSIST_TICKS = new HashMap<>();
 
     /**
-     * 1.0.5.2: con la nave subiendo o moviéndose muy rápido (más de 1 bloque por tick) Sable deja de llevar al jugador en
+     * 1.0.5.3: con la nave subiendo o moviéndose muy rápido (más de 1 bloque por tick) Sable deja de llevar al jugador en
      * cuanto se mueve dentro de ella: pierde el contacto con el suelo en ese tick y la nave se le va (47 bloques de
      * distancia al llegar al cambio de dimensión, y se queda fuera). Aquí se mira cada tick si el jugador, que iba en la
      * nave el tick anterior, se ha quedado atrás lo que se movió la nave. Si es así se le mueve con ella, sumando lo que
@@ -219,7 +219,7 @@ public final class ShipTransferGuard {
                 Vector3d goodLocal = null;
                 if (g != null && g.ship().equals(ship.getUniqueId())) goodLocal = new Vector3d(pose.rotationPoint()).add(g.rel());
                 else if (g != null) {
-                    // 1.0.5.2: su último sitio bueno era en otra pieza del grupo (29 naves unidas; la pieza que pisa cambia
+                    // 1.0.5.3: su último sitio bueno era en otra pieza del grupo (29 naves unidas; la pieza que pisa cambia
                     // al andar): se pasa por coordenadas del mundo a esta pieza, que se mueve a la vez.
                     try {
                         SubLevel gs = (SubLevel) SubLevelContainer.getContainer(player.level()).getSubLevel(g.ship());
@@ -317,7 +317,7 @@ public final class ShipTransferGuard {
         if (!space) return;
         OnShip info = LAST.remove(player.getUUID());
         if (info == null || tickCounter - info.tick() > 20) {
-            // 1.0.5.2: si se quedó atrás de la nave justo antes de cruzar (a 2-4 bloques por tick), la última nave que se le
+            // 1.0.5.3: si se quedó atrás de la nave justo antes de cruzar (a 2-4 bloques por tick), la última nave que se le
             // apuntó es válida unos segundos más: se le devuelve a ella en vez de dejarlo a la deriva sin nave.
             OnShip home = HOME.get(player.getUUID());
             if (home != null && tickCounter - home.tick() <= 800) {
@@ -363,7 +363,7 @@ public final class ShipTransferGuard {
             Pending p = e.getValue();
             ServerPlayer player = event.getServer().getPlayerList().getPlayer(e.getKey());
             if (player != null && p.ship != null) {
-                // 1.0.5.2: el juego del jugador puede quedarse congelado al cruzar (43 s en una prueba). Mientras no
+                // 1.0.5.3: el juego del jugador puede quedarse congelado al cruzar (43 s en una prueba). Mientras no
                 // responde, el servidor no lo mueve, la nave sí, y al volver estaba fuera. Si al acabar de recolocarlo el
                 // servidor sigue esperando a que su juego confirme el último teletransporte, se espera (sin moverlo) a que
                 // responda, y entonces se le vuelve a poner en su sitio de la nave.

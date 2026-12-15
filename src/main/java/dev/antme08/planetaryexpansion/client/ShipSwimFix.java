@@ -12,7 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
- * 1.0.5.2: en el agua de una nave (sobre todo con la nave en el aire) el jugador no podía nadar hacia arriba: al pulsar
+ * 1.0.5.3: en el agua de una nave (sobre todo con la nave en el aire) el jugador no podía nadar hacia arriba: al pulsar
  * espacio en el fondo saltaba como en tierra firme y volvía a caer. El juego decide si nadar o saltar según la altura del
  * agua que calcula en su sitio ("fluidHeight", con la que se compara el umbral de 0,4); en una nave esa altura la calcula
  * Sable con su propio código. Aquí se anota cada medio segundo lo que calcula el juego (para ver cuál de los números es
@@ -90,7 +90,7 @@ public final class ShipSwimFix {
             // Sale de los registros: al pulsar espacio en el agua de una nave el juego, al decidir si nadar o saltar, no ve agua
             // (por eso da el salto de tierra de 0,42 y no el empujón de nado de 0,04) aunque unas décimas después sí la vea.
             // Aquí, ya con la altura del agua bien calculada, se le da el empujón de nado a mano.
-            // 1.0.5.2: en el fondo del agua de una nave que se mueve, Sable lo mantiene "apoyado" en el suelo de la nave y el
+            // 1.0.5.3: en el fondo del agua de una nave que se mueve, Sable lo mantiene "apoyado" en el suelo de la nave y el
             // pequeño impulso de nadar (0,04) no lo despega: se quedaba pegado al fondo pulsando espacio. Solo en ese caso
             // (apoyado, con los ojos bajo el agua, sin subir) se le da un impulso para despegarse; luego nada como siempre.
             if (jumping && onShip && eyeWater && p.onGround() && p.getDeltaMovement().y < 0.05) {

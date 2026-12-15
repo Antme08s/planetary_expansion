@@ -5,7 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * 1.0.5.2: registros de diagnóstico de las naves (criaturas y jugadores que viajan, agua, congelaciones, censo...).
+ * 1.0.5.3: registros de diagnóstico de las naves (criaturas y jugadores que viajan, agua, congelaciones, censo...).
  * Sirven para encontrar fallos en las pruebas pero llenan el registro, así que están apagados salvo que se active
  * {@code debug.shipDiagnostics} en {@code config/planetary_expansion-common.toml}.
  */

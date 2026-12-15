@@ -14,7 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
- * 1.0.5.2: Cosmonautics hace daño a todo lo vivo que hay a menos de 5 bloques del centro de una nave que va rápido en la
+ * 1.0.5.3: Cosmonautics hace daño a todo lo vivo que hay a menos de 5 bloques del centro de una nave que va rápido en la
  * atmósfera ("Max-Q", daño genérico cada medio segundo por encima de unos 25 bloques por segundo) y quema con el calor de
  * reentrada al bajar muy rápido. No distingue entre lo que va dentro de la nave y lo que no, así que los peces (3 de
  * vida) y a veces los animales que viajan en la nave mueren al subir o bajar rápido, con el daño "generic" o "onFire" y

@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * 1.0.5.2: red de seguridad para los mobs que se quedan atrás en una nave muy rápida.
+ * 1.0.5.3: red de seguridad para los mobs que se quedan atrás en una nave muy rápida.
  * <p>
  * Sable lleva con la nave a lo que está apoyado en ella. Si en un tick la nave se mueve 1,5 bloques o más en el punto donde
  * estaba un mob que estaba apoyado en ella y el mob casi no se ha movido en el mundo (menos del 40 % de lo que se movió la
@@ -128,7 +128,7 @@ public final class ShipMobCarry {
             SubLevel ship = tr.ship;
             if (ship == null || ship.isRemoved() || mob.isPassenger()) return;
             boolean tracked = Sable.HELPER.getTrackingSubLevel((Entity) mob) != null;
-            // Red 1.0.5.2 (b): si la nave va rápida y el mob ha salido de la caja de la nave (se ha caído a través del suelo
+            // Red 1.0.5.3 (b): si la nave va rápida y el mob ha salido de la caja de la nave (se ha caído a través del suelo
             // o lo ha soltado Sable) se le vuelve a su último sitio bueno, esté apoyado o en el aire.
             double shipSpeed = ship.logicalPose().position().distance(ship.lastPose().position());
             Vec3 nowLocal = ship.logicalPose().transformPositionInverse(mob.position());

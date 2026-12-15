@@ -14,7 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Diagnóstico 1.0.5.2: mientras alguna nave va a más de 0,3 bloques por tick, cada segundo anota cuántas criaturas
+ * Diagnóstico 1.0.5.3: mientras alguna nave va a más de 0,3 bloques por tick, cada segundo anota cuántas criaturas
  * van dentro de naves, cuántas están apoyadas, y cuáles están CERCA de una nave pero fuera de ella y sin que Sable las
  * lleve (las que se van a perder), con su distancia, su aire y su posición respecto a la nave. También anota a los jugadores.
  */

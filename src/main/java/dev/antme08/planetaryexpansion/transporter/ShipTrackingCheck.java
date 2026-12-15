@@ -16,7 +16,7 @@ import java.lang.reflect.Field;
 import java.util.Set;
 
 /**
- * 1.0.5.2 (diagnóstico): las criaturas de una nave rápida dejaban de verse. Cada segundo, mientras alguna nave se mueve,
+ * 1.0.5.3 (diagnóstico): las criaturas de una nave rápida dejaban de verse. Cada segundo, mientras alguna nave se mueve,
  * se mira si el servidor le sigue enviando cada criatura de una nave cercana al jugador (si no, el juego la borra y no
  * se puede ver). Se anota cuando una criatura a menos de 64 bloques del jugador no se le está enviando.
  */

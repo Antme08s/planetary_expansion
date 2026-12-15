@@ -27,7 +27,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * 1.0.5.2: mantiene cargada la nave que lleva criaturas (o a la que van a llegar tras cruzar de dimensión) aunque no
+ * 1.0.5.3: mantiene cargada la nave que lleva criaturas (o a la que van a llegar tras cruzar de dimensión) aunque no
  * haya ningún jugador cerca. Sin jugador cerca Sable descarga la nave, y con ella a los animales: si el jugador se
  * caía de la nave en una subida rápida, los animales se perdían o se ahogaban fuera. Se hace con los tickets de carga de
  * Sable (los mismos de {@code /sable force-load}). Solo se mantiene mientras la nave se mueve (a más de 0,3 bloques por tick)

@@ -6,7 +6,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * 1.0.5.2 (diagnóstico): si el juego (la parte que dibuja, "Render thread") o el servidor ("Server thread") se queda
+ * 1.0.5.3 (diagnóstico): si el juego (la parte que dibuja, "Render thread") o el servidor ("Server thread") se queda
  * parado más de 2 segundos sin terminar un tick, se anota en el registro qué está haciendo en ese momento (los métodos en
  * los que está metido). Así, cuando el juego se congela, se puede ver qué mod lo está frenando. Se mira cada medio segundo
  * desde un hilo aparte que no hace nada más; se anota como mucho cada 3 segundos y 40 veces por partida.

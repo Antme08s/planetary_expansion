@@ -8,7 +8,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
-/** 1.0.5.2 (diagnóstico): avisa a {@link FreezeWatchdog} de cada tick del juego para detectar congelaciones. */
+/** 1.0.5.3 (diagnóstico): avisa a {@link FreezeWatchdog} de cada tick del juego para detectar congelaciones. */
 @EventBusSubscriber(modid = PlanetaryExpansion.MODID, value = Dist.CLIENT)
 public final class ClientFreezeTick {
     private ClientFreezeTick() {}

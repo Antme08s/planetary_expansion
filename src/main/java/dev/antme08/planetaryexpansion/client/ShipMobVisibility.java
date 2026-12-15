@@ -15,7 +15,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import java.lang.reflect.Method;
 
 /**
- * 1.0.5.2: con la nave a mucha velocidad las criaturas que van en ella dejaban de verse (se oían, y en el servidor seguían
+ * 1.0.5.3: con la nave a mucha velocidad las criaturas que van en ella dejaban de verse (se oían, y en el servidor seguían
  * en su sitio: el censo las daba siempre dentro de la nave) y no volvían a verse hasta que la nave frenaba. Sospechoso:
  * Entity Culling, que deja de dibujar (y, con "tickCulling", de mover) las entidades que cree tapadas, mirando desde la
  * cámara con un hilo aparte que va por detrás; con una nave que se mueve muy deprisa, las criaturas de la nave quedan

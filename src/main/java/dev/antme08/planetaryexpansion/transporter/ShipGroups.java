@@ -111,7 +111,7 @@ public final class ShipGroups {
         if (log && group.size() > 1) {
             PlanetaryExpansion.LOGGER.info("[Naves] Viajan juntas {} naves ({} unidas, {} con imanes, {} cargadas juntas, {} encima o dentro de otra)",
                     group.size(), base.size() - 1, magnets, loaded, carried);
-            // 1.0.5.2 (diagnóstico): dónde estaba cada jugador cercano respecto a las naves del grupo en el momento de viajar
+            // 1.0.5.3 (diagnóstico): dónde estaba cada jugador cercano respecto a las naves del grupo en el momento de viajar
             try {
                 for (net.minecraft.server.level.ServerPlayer pl : level.getServer() == null ? java.util.List.<net.minecraft.server.level.ServerPlayer>of()
                         : level.getServer().getPlayerList().getPlayers()) {
