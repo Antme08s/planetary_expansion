@@ -25,6 +25,7 @@ public final class StormConfig {
     public static final ModConfigSpec.BooleanValue KEEP_PLAYERS_ON_SHIPS;
     public static final ModConfigSpec.BooleanValue SHIELD_CREATURES_ON_SHIPS;
     public static final ModConfigSpec.BooleanValue KEEP_LOADED_WITH_CREATURES;
+    public static final ModConfigSpec.BooleanValue FREEZE_ON_LOGOUT;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -71,6 +72,10 @@ public final class StormConfig {
         KEEP_LOADED_WITH_CREATURES = b.comment("1.0.5.2: keep a ship loaded (Sable force-load ticket) while it carries creatures or creatures are about to arrive on it,"
                         + " even with no player nearby, so animals are not lost when the player falls off a fast ship")
                 .define("keepLoadedWithCreatures", true);
+        FREEZE_ON_LOGOUT = b.comment("Freeze a ship in the air when a player on board disconnects, so it does not fall while nobody is flying it."
+                        + " Any player who comes back to the ship (not only the one who left) unfreezes it."
+                        + " Turn off on servers where players share ships")
+                .define("freezeShipOnLogout", true);
         b.pop();
         SPEC = b.build();
     }

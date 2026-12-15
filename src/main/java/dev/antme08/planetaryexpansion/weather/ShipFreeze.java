@@ -162,6 +162,7 @@ public final class ShipFreeze {
     }
 
     private static void freezeFor(ServerPlayer player) {
+        if (!StormConfig.get(StormConfig.FREEZE_ON_LOGOUT)) return;
         ServerLevel level = player.serverLevel();
         if (level.dimension().location().equals(DEEP_SPACE)) return;
         ServerSubLevelContainer container = SubLevelContainer.getContainer(level);
@@ -279,30 +280,41 @@ public final class ShipFreeze {
             lock(container, ship);
         }
 
+        // Issue #5: la nave queda congelada "por" quien se desconectó, aunque la nave sea de otro. Cualquier jugador que esté
+        // en la nave la descongela; al que se desconectó solo se le vuelve a poner en su sitio si es él quien vuelve.
         ServerPlayer owner = level.getServer().getPlayerList().getPlayer(e.owner);
-        if (owner == null || owner.serverLevel() != level) {
+        boolean ownerNear = owner != null && owner.serverLevel() == level
+                && (shipAround(container.getAllSubLevels(), owner.position(), 6.0) == ship || (e.rel != null && distanceToSpot(ship, e, owner) <= 24));
+        ServerPlayer releaser = ownerNear ? owner : null;
+        if (releaser == null) {
+            for (ServerPlayer other : level.players()) {
+                if (other.isSpectator() || other.getUUID().equals(e.owner)) continue;
+                if (shipAround(container.getAllSubLevels(), other.position(), 6.0) == ship) {
+                    releaser = other;
+                    break;
+                }
+            }
+        }
+        if (releaser == null) {
             e.settle = 0;
             e.countdown = -1;
             return false;
         }
-        // espera congelada hasta que el dueño esté junto a su nave
-        boolean near = shipAround(container.getAllSubLevels(), owner.position(), 6.0) == ship;
-        if (!near && (e.rel == null || distanceToSpot(ship, e, owner) > 24)) {
-            e.settle = 0;
-            e.countdown = -1;
-            return false;
-        }
-        HOLD.remove(e.owner);
+        if (ownerNear) HOLD.remove(e.owner);
 
-        if (e.settle < SETTLE) {
+        if (ownerNear && e.settle < SETTLE) {
             placePlayer(level, ship, e, owner);
             e.settle++;
             return false;
         }
-        if (e.countdown < 0) e.countdown = COUNTDOWN;
-        placePlayer(level, ship, e, owner);
+        if (e.countdown < 0) {
+            e.countdown = COUNTDOWN;
+            if (!ownerNear) PlanetaryExpansion.LOGGER.info("[Naves] {} está en la nave que congeló {} al salir: se descongela",
+                    releaser.getName().getString(), e.ownerName);
+        }
+        if (ownerNear) placePlayer(level, ship, e, owner);
         if (e.countdown % 20 == 0 && e.countdown > 0) {
-            owner.displayClientMessage(Component.translatable("message.planetary_expansion.ship_unfreeze", e.countdown / 20), true);
+            releaser.displayClientMessage(Component.translatable("message.planetary_expansion.ship_unfreeze", e.countdown / 20), true);
         }
         if (--e.countdown > 0) return false;
 
@@ -310,13 +322,13 @@ public final class ShipFreeze {
         unlock(e.ship);
         RigidBodyHandle body = RigidBodyHandle.of(ship);
         if (body != null && body.isValid()) body.addLinearAndAngularVelocity(e.lin, e.ang);
-        if (!owner.isPassenger()) {
+        if (ownerNear && !owner.isPassenger()) {
             owner.setDeltaMovement(e.lin.x / 20.0, e.lin.y / 20.0, e.lin.z / 20.0);
             owner.hurtMarked = true;
         }
-        owner.displayClientMessage(Component.translatable("message.planetary_expansion.ship_released"), true);
-        PlanetaryExpansion.LOGGER.info("[Naves] Nave de {} soltada con su velocidad ({} m/s)", e.ownerName,
-                String.format("%.1f", e.lin.length()));
+        releaser.displayClientMessage(Component.translatable("message.planetary_expansion.ship_released"), true);
+        PlanetaryExpansion.LOGGER.info("[Naves] Nave congelada por {} soltada por {} con su velocidad ({} m/s)", e.ownerName,
+                releaser.getName().getString(), String.format("%.1f", e.lin.length()));
         return true;
     }
 
