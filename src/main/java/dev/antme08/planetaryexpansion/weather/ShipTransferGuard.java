@@ -63,6 +63,8 @@ public final class ShipTransferGuard {
         int ticks = GLUE_TICKS;
         SubLevel ship;
         boolean announced;
+        int waited;        // ticks esperando a que el juego del jugador responda
+        boolean waiting, waitedOnce, loggedFreeze;
 
         Pending(OnShip info) {
             this.info = info;
@@ -94,8 +96,25 @@ public final class ShipTransferGuard {
             if (ships.isEmpty()) continue;
             for (ServerPlayer player : players) {
                 if (PENDING.containsKey(player.getUUID())) continue; // mientras lo recolocamos no lo pisamos
+                OnShip prevInfo = LAST.get(player.getUUID());
+                if (prevInfo != null && tickCounter - prevInfo.tick() <= 30) {
+                    SubLevel prevShip = null;
+                    for (SubLevel s2 : ships) {
+                        if (!s2.isRemoved() && s2.getUniqueId().equals(prevInfo.ship())) prevShip = s2;
+                    }
+                    if (prevShip != null && assist(player, prevShip, prevInfo)) continue;
+                }
                 SubLevel ship = shipOf(player, ships);
                 if (ship == null || ship.isRemoved()) continue;
+                if (waterLogs < 80 && tickCounter % 10 == 0 && player.isInWater() || (waterLogs < 80 && tickCounter % 10 == 0 && player.isEyeInFluid(net.minecraft.tags.FluidTags.WATER))) {
+                    waterLogs++;
+                    Vec3 dm = player.getDeltaMovement();
+                    PlanetaryExpansion.LOGGER.info("[Agua] {} en agua de nave: enAgua={}, nadando={}, apoyado={}, vel={}, nave a {} bloques/tick, rastreado={}",
+                            player.getName().getString(), player.isInWater(), player.isSwimming(), player.onGround(),
+                            String.format("%.2f/%.2f/%.2f", dm.x, dm.y, dm.z),
+                            String.format("%.2f", ship.logicalPose().position().distance(ship.lastPose().position())),
+                            Sable.HELPER.getTrackingSubLevel((Entity) player) != null);
+                }
                 Pose3dc pose = ship.logicalPose();
                 Vector3d plot = pose.transformPositionInverse(new Vector3d(player.getX(), player.getY(), player.getZ()), new Vector3d());
                 Vector3d rel = plot.sub(pose.rotationPoint(), new Vector3d());
@@ -110,9 +129,137 @@ public final class ShipTransferGuard {
                 OnShip info = new OnShip(ship.getUniqueId(), rel, seatRel, size(ship.boundingBox()), mass(ship), tickCounter);
                 LAST.put(player.getUUID(), info);
                 HOME.put(player.getUUID(), info);
+                if (insideShip(ship, plot)) GOOD.put(player.getUUID(), new Good(ship.getUniqueId(), new Vector3d(rel)));
+                else if (tickCounter % 40 == 0 && goodMiss++ < 40) {
+                    var bb = ship.getPlot().getBoundingBox();
+                    PlanetaryExpansion.LOGGER.info("[Naves] {} va en la nave {} pero su sitio no cuenta como dentro del casco: pies {} , caja {}..{}, rastreado={}",
+                            player.getName().getString(), ship.getUniqueId().toString().substring(0, 8), fmtV(plot),
+                            String.format("%d/%d/%d", bb.minX(), bb.minY(), bb.minZ()), String.format("%d/%d/%d", bb.maxX() + 1, bb.maxY() + 1, bb.maxZ() + 1),
+                            Sable.HELPER.getTrackingSubLevel((Entity) player) != null);
+                }
             }
         }
         if (LAST.size() > 256) LAST.values().removeIf(o -> tickCounter - o.tick() > 40);
+    }
+
+    private static int assistLogs;
+    private static int assistDetail;
+    private static int goodLogs;
+    private static int goodMiss;
+
+    /** Último sitio del jugador dentro de su nave (relativo al punto de giro) que sí estaba dentro del casco. */
+    private record Good(UUID ship, Vector3d rel) {}
+    private static final Map<UUID, Good> GOOD = new HashMap<>();
+
+    /**
+     * 1.0.5.2: un sitio (pies, coordenadas de la nave) está dentro de la nave si cae dentro de su caja, o hasta 3 bloques
+     * por encima (sobre una cubierta abierta). Al bajar a un planeta el jugador se salía del casco, y como su sitio se
+     * apuntaba allí donde estuviera (aunque fuera fuera), la ayuda lo mantenía flotando fuera de la nave, moviéndose con
+     * ella, hasta que la nave se paró.
+     */
+    private static boolean insideShip(SubLevel ship, Vector3d local) {
+        var b = ship.getPlot().getBoundingBox();
+        return local.x >= b.minX() - 0.5 && local.x <= b.maxX() + 1.5 && local.z >= b.minZ() - 0.5 && local.z <= b.maxZ() + 1.5
+                && local.y >= b.minY() - 0.5 && local.y <= b.maxY() + 4.0;
+    }
+
+    private static String fmtV(Vector3d v) {
+        return String.format("%.1f/%.1f/%.1f", v.x, v.y, v.z);
+    }
+    private static int waterLogs;
+    private static final Map<UUID, Integer> ASSIST_TICKS = new HashMap<>();
+
+    /**
+     * 1.0.5.2: con la nave subiendo o moviéndose muy rápido (más de 1 bloque por tick) Sable deja de llevar al jugador en
+     * cuanto se mueve dentro de ella: pierde el contacto con el suelo en ese tick y la nave se le va (47 bloques de
+     * distancia al llegar al cambio de dimensión, y se queda fuera). Aquí se mira cada tick si el jugador, que iba en la
+     * nave el tick anterior, se ha quedado atrás lo que se movió la nave. Si es así se le mueve con ella, sumando lo que
+     * él mismo se ha movido dentro de la nave. Solo actúa si la nave va a más de 1 bloque por tick; si Sable lo lleva
+     * bien no se toca. Se puede apagar con {@code ships.keepPlayersOnFastShips}.
+     *
+     * @return true si se le movió (y ya se apuntó su sitio nuevo)
+     */
+    private static boolean assist(ServerPlayer player, SubLevel ship, OnShip prev) {
+        try {
+            if (!StormConfig.get(StormConfig.KEEP_PLAYERS_ON_SHIPS)) return false;
+            if (player.isSpectator() || player.isPassenger() || player.isSleeping() || !player.isAlive()) return false;
+            Pose3dc pose = ship.logicalPose();
+            Pose3dc old = ship.lastPose();
+            Vector3d local = new Vector3d(pose.rotationPoint()).add(prev.rel());
+            Vector3d e0 = pose.transformPosition(local, new Vector3d());
+            Vector3d sd = e0.sub(old.transformPosition(local, new Vector3d()), new Vector3d());
+            double sp = sd.length();
+            long gap = tickCounter - prev.tick();
+            if (sp < (gap > 1 ? 0.5 : 1.0) || sp > 400.0) {
+                ASSIST_TICKS.remove(player.getUUID());
+                return false;
+            }
+            Vector3d d = new Vector3d(player.getX() - e0.x, player.getY() - e0.y, player.getZ() - e0.z);
+            if (gap <= 1 && d.length() < 0.5 * sp) return false;                  // Sable lo está llevando bien
+            if (gap > 1 && d.length() < 3.0) return false;                        // ya está donde le toca
+            Vector3d own;
+            if (gap > 1) {
+                // llevaba varios ticks sin nave cerca (se cayó a través del suelo): se le devuelve a su último sitio en ella
+                if (d.length() > 80.0) return false;
+                own = new Vector3d();
+                if (assistLogs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] {} llevaba {} ticks separado de su nave ({} bloques de su sitio, nave a {} bloques/tick): se le devuelve",
+                        player.getName().getString(), gap, String.format("%.1f", d.length()), String.format("%.1f", sp));
+            } else {
+                own = d.add(sd, new Vector3d());                                   // lo que se ha movido él solo
+                if (own.length() > Math.max(6.0, 3.0 * sp + 2.0)) {   // a 3,4 bloques/tick el juego va 1-2 ticks por detrás
+                    if (assistLogs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] {} se separó {} bloques de golpe de su nave ({} bloques/tick): no se le puede seguir (¿teletransporte?)",
+                            player.getName().getString(), String.format("%.1f", own.length()), String.format("%.1f", sp));
+                    return false;
+                }
+            }
+            Vector3d ownLocal = pose.transformNormalInverse(own, new Vector3d());
+            Vector3d newLocal = local.add(ownLocal, new Vector3d());
+            if (!insideShip(ship, newLocal)) {
+                Good g = GOOD.get(player.getUUID());
+                Vector3d goodLocal = null;
+                if (g != null && g.ship().equals(ship.getUniqueId())) goodLocal = new Vector3d(pose.rotationPoint()).add(g.rel());
+                else if (g != null) {
+                    // 1.0.5.2: su último sitio bueno era en otra pieza del grupo (29 naves unidas; la pieza que pisa cambia
+                    // al andar): se pasa por coordenadas del mundo a esta pieza, que se mueve a la vez.
+                    try {
+                        SubLevel gs = (SubLevel) SubLevelContainer.getContainer(player.level()).getSubLevel(g.ship());
+                        if (gs != null && !gs.isRemoved()) {
+                            Vector3d w = gs.logicalPose().transformPosition(new Vector3d(gs.logicalPose().rotationPoint()).add(g.rel()), new Vector3d());
+                            Vector3d l = pose.transformPositionInverse(w, new Vector3d());
+                            if (w.distance(player.getX(), player.getY(), player.getZ()) < 80) goodLocal = l;
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+                if (goodLocal == null) {
+                    if (goodLogs++ < 40) PlanetaryExpansion.LOGGER.info("[Naves] {}: su sitio apuntado queda fuera del casco y no hay sitio bueno en esta nave: no se le sujeta fuera",
+                            player.getName().getString());
+                    ASSIST_TICKS.remove(player.getUUID());
+                    return false;
+                }
+                if (goodLogs++ < 40) PlanetaryExpansion.LOGGER.info("[Naves] {}: su sitio apuntado ({}) queda fuera del casco: se le pone en su último sitio bueno dentro ({}, pieza {})",
+                        player.getName().getString(), fmtV(newLocal.sub(pose.rotationPoint(), new Vector3d())), fmtV(goodLocal.sub(pose.rotationPoint(), new Vector3d())),
+                        g.ship().equals(ship.getUniqueId()) ? "la misma" : "otra del grupo");
+                newLocal = goodLocal;
+            }
+            Vector3d target = pose.transformPosition(newLocal, new Vector3d());
+            if (assistDetail++ < 400) PlanetaryExpansion.LOGGER.info("[Naves] ayuda a {}: sitio en la nave {}, desvío mundo {}, propio en nave {}, destino mundo {} (jugador estaba en {}), nave a {} bloques/tick, hueco={} ticks",
+                    player.getName().getString(), fmtV(prev.rel()), fmtV(d), fmtV(ownLocal), fmtV(target),
+                    String.format("%.1f/%.1f/%.1f", player.getX(), player.getY(), player.getZ()), String.format("%.2f", sp), gap);
+            player.connection.teleport(target.x, target.y, target.z, player.getYRot(), player.getXRot());
+            player.setDeltaMovement(0, 0, 0);
+            player.fallDistance = 0;
+            OnShip info = new OnShip(ship.getUniqueId(), newLocal.sub(pose.rotationPoint(), new Vector3d()), prev.seatRel(),
+                    prev.size(), prev.mass(), tickCounter);
+            LAST.put(player.getUUID(), info);
+            HOME.put(player.getUUID(), info);
+            int n = ASSIST_TICKS.merge(player.getUUID(), 1, Integer::sum);
+            if ((n == 1 || n % 100 == 0) && assistLogs++ < 40) PlanetaryExpansion.LOGGER.info("[Naves] {} se quedaba atrás de su nave ({} bloques/tick): se le mueve con ella ({} ticks seguidos)",
+                    player.getName().getString(), String.format("%.1f", sp), n);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /** La nave que Sable dice que lleva al jugador; si no, la más pequeña cuya caja (con margen) lo contiene. */
@@ -170,8 +317,23 @@ public final class ShipTransferGuard {
         if (!space) return;
         OnShip info = LAST.remove(player.getUUID());
         if (info == null || tickCounter - info.tick() > 20) {
+            // 1.0.5.2: si se quedó atrás de la nave justo antes de cruzar (a 2-4 bloques por tick), la última nave que se le
+            // apuntó es válida unos segundos más: se le devuelve a ella en vez de dejarlo a la deriva sin nave.
+            OnShip home = HOME.get(player.getUUID());
+            if (home != null && tickCounter - home.tick() <= 800) {
+                PlanetaryExpansion.LOGGER.info("[Naves] {} se había separado de su nave justo antes de cruzar: se le devuelve a ella", player.getName().getString());
+                PENDING.put(player.getUUID(), new Pending(home));
+                return;
+            }
             PlanetaryExpansion.LOGGER.info("[Naves] {} cruzó a {} sin ir en ninguna nave", player.getName().getString(), event.getTo().location());
             return;
+        }
+        Good g = GOOD.get(player.getUUID());
+        if (g != null && g.ship().equals(info.ship()) && g.rel().distance(info.rel()) > 0.5) {
+            // estaba fuera del casco justo al cruzar: se le pone en su último sitio dentro de la nave
+            PlanetaryExpansion.LOGGER.info("[Naves] {} cruzó estando fuera del casco ({} de su último sitio dentro): se le pondrá en ese sitio",
+                    player.getName().getString(), String.format("%.1f", g.rel().distance(info.rel())));
+            info = new OnShip(info.ship(), new Vector3d(g.rel()), info.seatRel(), info.size(), info.mass(), info.tick());
         }
         PENDING.put(player.getUUID(), new Pending(info));
     }
@@ -181,6 +343,7 @@ public final class ShipTransferGuard {
         LAST.remove(event.getEntity().getUUID());
         PENDING.remove(event.getEntity().getUUID());
         HOME.remove(event.getEntity().getUUID());
+        GOOD.remove(event.getEntity().getUUID());
         STRANDED.remove(event.getEntity().getUUID());
     }
 
@@ -199,6 +362,35 @@ public final class ShipTransferGuard {
             Map.Entry<UUID, Pending> e = it.next();
             Pending p = e.getValue();
             ServerPlayer player = event.getServer().getPlayerList().getPlayer(e.getKey());
+            if (player != null && p.ship != null) {
+                // 1.0.5.2: el juego del jugador puede quedarse congelado al cruzar (43 s en una prueba). Mientras no
+                // responde, el servidor no lo mueve, la nave sí, y al volver estaba fuera. Si al acabar de recolocarlo el
+                // servidor sigue esperando a que su juego confirme el último teletransporte, se espera (sin moverlo) a que
+                // responda, y entonces se le vuelve a poner en su sitio de la nave.
+                boolean aw = clientAwaiting(player);
+                if (p.waiting) {
+                    if (!aw) {
+                        p.waiting = false;
+                        p.ticks = 20;
+                        if (p.loggedFreeze) PlanetaryExpansion.LOGGER.info("[Naves] el juego de {} vuelve a responder tras {} ticks: se le pone en su nave",
+                                player.getName().getString(), p.waited);
+                    } else {
+                        p.waited++;
+                        if (p.waited == 20) {
+                            p.loggedFreeze = true;
+                            PlanetaryExpansion.LOGGER.warn("[Naves] el juego de {} no responde tras cruzar de dimensión (¿se ha congelado?): se espera a que vuelva para ponerlo en su nave",
+                                    player.getName().getString());
+                        }
+                        if (p.waited < 2400) continue;
+                        p.waiting = false;
+                        p.ticks = 0;
+                    }
+                } else if (!p.waitedOnce && p.ticks <= 1 && aw) {
+                    p.waitedOnce = true;
+                    p.waiting = true;
+                    continue;
+                }
+            }
             if (player == null || --p.ticks < 0) {
                 if (player != null && p.ship == null) {
                     PlanetaryExpansion.LOGGER.warn("[Naves] {} cruzó de dimensión pero no se encontró la copia de su nave (tamaño {}, masa {})",
@@ -213,6 +405,26 @@ public final class ShipTransferGuard {
                 PlanetaryExpansion.LOGGER.warn("[Naves] No se pudo recolocar a {} en su nave tras cambiar de dimensión", player.getName().getString(), t);
                 it.remove();
             }
+        }
+    }
+
+    private static java.lang.reflect.Field awaitingField;
+    private static boolean awaitingFailed;
+
+    /** El servidor está esperando a que el juego del jugador confirme un teletransporte (no ha respondido aún). */
+    static boolean clientAwaiting(ServerPlayer player) {
+        if (awaitingFailed || player.connection == null) return false;
+        try {
+            if (awaitingField == null) {
+                java.lang.reflect.Field f = net.minecraft.server.network.ServerGamePacketListenerImpl.class.getDeclaredField("awaitingPositionFromClient");
+                f.setAccessible(true);
+                awaitingField = f;
+            }
+            return awaitingField.get(player.connection) != null;
+        } catch (Throwable t) {
+            awaitingFailed = true;
+            PlanetaryExpansion.LOGGER.warn("[Naves] No se puede saber si el juego del jugador ha respondido (¿cambió el juego?): {}", t.toString());
+            return false;
         }
     }
 

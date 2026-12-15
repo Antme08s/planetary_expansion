@@ -62,4 +62,33 @@ public abstract class SubLevelWarperEntityMixin {
         }
         original.call(pipeline, body, p, rot);
     }
+
+    /**
+     * 1.0.5.2: a quien viaja con la nave, a toda velocidad. Cosmonautics busca a los pasajeros con una caja del tamaño de
+     * la nave (el margen que calcula se descarta en su código) y centrada en la posición de la nave, que no es el centro
+     * de sus bloques. Al subir rápido (unos 90 bloques por segundo) los jugadores y las criaturas, que van un tick por
+     * detrás de la nave, quedan fuera de esa caja: el jugador "cruza sin ir en ninguna nave" y los mobs se quedan en el
+     * planeta. Aquí se busca con la caja real de la nave (más un bloque) alargada hacia atrás lo que la nave se movió en
+     * 3 ticks, además de la caja original.
+     */
+    @WrapOperation(method = "WarpSubLevels",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"),
+            require = 0)
+    private static java.util.List<Entity> planetaryExpansion$passengerBox(net.minecraft.server.level.ServerLevel level,
+                                                                          Entity except, net.minecraft.world.phys.AABB box,
+                                                                          Operation<java.util.List<Entity>> original,
+                                                                          @Local(ordinal = 0) dev.ryanhcode.sable.sublevel.SubLevel ship) {
+        net.minecraft.world.phys.AABB use = box;
+        try {
+            var b = ship.boundingBox();
+            net.minecraft.world.phys.AABB real = new net.minecraft.world.phys.AABB(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()).inflate(1.0);
+            var now = ship.logicalPose().position();
+            var before = ship.lastPose().position();
+            double dx = (now.x() - before.x()) * 3.0, dy = (now.y() - before.y()) * 3.0, dz = (now.z() - before.z()) * 3.0;
+            if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) < 2000.0) real = real.minmax(real.move(-dx, -dy, -dz));
+            use = box.minmax(real);
+        } catch (Throwable ignored) {
+        }
+        return original.call(level, except, use);
+    }
 }

@@ -28,7 +28,10 @@
     "SubLevelTemplateHeightMixin",
     "SubLevelWarperEntityMixin",
     "BlockEntityRegistryIdsMixin",
-    "RoomAirFlagsMixin"
+    "RoomAirFlagsMixin",
+    "SableCollisionFreezeGuardMixin",
+    "EntitySwimTraceMixin",
+    "SuitBootsNoSinkMixin"
   ],
   "client": [
     "HologramTableRendererMixin",
