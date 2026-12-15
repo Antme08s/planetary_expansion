@@ -41,9 +41,24 @@ public final class PlanetaryMixinPlugin implements IMixinConfigPlugin {
         return null;
     }
 
+    /**
+     * Issue #6: mixins que enganchan clases de Dimensional Sable. La API antigua (paquete dev.egg, dentro de Cosmonautics)
+     * y la de la 1.1.0 (dev.egg.dimensionalsable, aparte) no existen a la vez: el de la que falte se salta.
+     */
+    private static final Set<String> NEEDS_TARGET = Set.of("BlockEntityRegistryIdsMixin", "SubLevelTemplateHeightMixin",
+            "SubLevelWarperEntityMixin", "ModernSubLevelWarperMixin");
+
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         String simple = mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1);
+        if (NEEDS_TARGET.contains(simple)) {
+            try {
+                MixinService.getService().getBytecodeProvider().getClassNode(targetClassName);
+            } catch (Throwable t) {
+                LOGGER.info("[Mixin] {} no se aplica: no está {} (otra versión de Dimensional Sable)", simple, targetClassName);
+                return false;
+            }
+        }
         Needs needs = NEEDS.get(simple);
         if (needs == null) {
             return true;

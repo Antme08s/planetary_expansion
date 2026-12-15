@@ -31,7 +31,8 @@
     "RoomAirFlagsMixin",
     "SableCollisionFreezeGuardMixin",
     "EntitySwimTraceMixin",
-    "SuitBootsNoSinkMixin"
+    "SuitBootsNoSinkMixin",
+    "ModernSubLevelWarperMixin"
   ],
   "client": [
     "HologramTableRendererMixin",

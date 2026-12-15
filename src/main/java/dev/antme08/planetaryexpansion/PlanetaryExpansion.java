@@ -89,7 +89,10 @@ public final class PlanetaryExpansion {
         dev.antme08.planetaryexpansion.titan.mobs.TitanMobs.register(modBus); // 1.0.4: criaturas de Titán
         dev.antme08.planetaryexpansion.fulgor.mobs.FulgorMobs.register(modBus); // 1.0.4: criaturas de Fulgor
         dev.antme08.planetaryexpansion.cerulea.CeruleaSea.register(modBus); // 1.0.3: plantas del mar de Cerúlea
-        dev.antme08.planetaryexpansion.transporter.ShipGroups.registerFixers(); // 1.0.5: uniones entre naves al cambiar de dimensión
+        // 1.0.5: uniones entre naves al cambiar de dimensión (solo con la API antigua de Dimensional Sable; issue #6)
+        dev.antme08.planetaryexpansion.transporter.DimensionalSableCompat.logDetected();
+        if (dev.antme08.planetaryexpansion.transporter.DimensionalSableCompat.LEGACY)
+            dev.antme08.planetaryexpansion.transporter.ShipGroupsLegacy.registerFixers();
         NeoForge.EVENT_BUS.register(dev.antme08.planetaryexpansion.weather.MobDeathLog.class); // 1.0.5: diagnóstico de muertes de animales
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientStormEffects.register();
