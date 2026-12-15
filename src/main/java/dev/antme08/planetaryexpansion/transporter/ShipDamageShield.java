@@ -89,7 +89,7 @@ public final class ShipDamageShield {
                 sb.append("\n    ").append(c).append('.').append(f.getMethodName()).append(':').append(f.getLineNumber());
                 if (++n >= 9) break;
             }
-            PlanetaryExpansion.LOGGER.info("[Daño] {} recibe {} de daño '{}' (sin atacante){}", e.getType().builtInRegistryHolder().key().location(),
+            dev.antme08.planetaryexpansion.Diag.info("[Daño] {} recibe {} de daño '{}' (sin atacante){}", e.getType().builtInRegistryHolder().key().location(),
                     String.format("%.1f", event.getAmount()), src.getMsgId(), sb);
         }
         try {
@@ -109,25 +109,25 @@ public final class ShipDamageShield {
                     // del agua un momento al recolocarlo): se le apaga y no se le hace daño
                     e.clearFire();
                     event.setCanceled(true);
-                    if (missed++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] daño {} de {} anulado a {} (pez en una nave, nave a {} bloques/tick): se le apaga el fuego",
+                    if (missed++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] daño {} de {} anulado a {} (pez en una nave, nave a {} bloques/tick): se le apaga el fuego",
                             src.getMsgId(), String.format("%.1f", event.getAmount()), e.getType().builtInRegistryHolder().key().location(), String.format("%.2f", speed));
                     return;
                 }
                 if (e instanceof net.minecraft.world.entity.animal.WaterAnimal && onStructure && event.getAmount() >= 8.0f) {
                     event.setCanceled(true);
-                    if (missed++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] daño {} de {} anulado a {} aunque la nave iba a {} bloques/tick (estaba en una estructura de Sable; {})",
+                    if (missed++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] daño {} de {} anulado a {} aunque la nave iba a {} bloques/tick (estaba en una estructura de Sable; {})",
                             src.getMsgId(), String.format("%.1f", event.getAmount()), e.getType().builtInRegistryHolder().key().location(),
                             String.format("%.2f", speed), describeShip(e));
                     return;
                 }
                 if (e instanceof net.minecraft.world.entity.animal.WaterAnimal && missed++ < 60)
-                    PlanetaryExpansion.LOGGER.info("[Daño] NO anulado: {} recibe {} de daño '{}': nave a {} bloques/tick, {}, posición {}",
+                    dev.antme08.planetaryexpansion.Diag.info("[Daño] NO anulado: {} recibe {} de daño '{}': nave a {} bloques/tick, {}, posición {}",
                             e.getType().builtInRegistryHolder().key().location(), String.format("%.1f", event.getAmount()), src.getMsgId(),
                             String.format("%.2f", speed), describeShip(e), e.blockPosition().toShortString());
                 return;
             }
             event.setCanceled(true);
-            if (logged++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] daño {} de {} anulado a {}: va dentro de una nave a {} bloques/tick",
+            if (logged++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] daño {} de {} anulado a {}: va dentro de una nave a {} bloques/tick",
                     src.getMsgId(), String.format("%.1f", event.getAmount()), e.getType().builtInRegistryHolder().key().location(),
                     String.format("%.1f", speed));
         } catch (Throwable t) {

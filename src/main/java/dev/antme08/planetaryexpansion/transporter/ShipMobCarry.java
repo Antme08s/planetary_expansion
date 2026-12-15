@@ -80,7 +80,7 @@ public final class ShipMobCarry {
             tr.seen = now;
             // solo se guarda como sitio bueno si está dentro de la caja de la nave (si no, la red lo devolvería fuera)
             tr.good = goodOk(ship, localFeet) ? localFeet : null;
-            if (tr.good == null && watchLogs++ < 40) PlanetaryExpansion.LOGGER.info("[Naves] mob {} ({}): su sitio de llegada queda fuera de la caja de la nave; no se usa como sitio bueno",
+            if (tr.good == null && watchLogs++ < 40) dev.antme08.planetaryexpansion.Diag.info("[Naves] mob {} ({}): su sitio de llegada queda fuera de la caja de la nave; no se usa como sitio bueno",
                     mob.getType().builtInRegistryHolder().key().location(), mob.getUUID().toString().substring(0, 4));
             tr.forceUntil = now + 200;
             TRACKS.put(mob, tr);
@@ -138,14 +138,14 @@ public final class ShipMobCarry {
                     && nowLocal.x <= bb.maxX() + 1 + mg && nowLocal.y <= bb.maxY() + 1 + mg && nowLocal.z <= bb.maxZ() + 1 + mg;
             long nowT = mob.level().getGameTime();
             if (tr.inside && !insideNow && (shipSpeed >= 0.3 || nowT <= tr.forceUntil) && censusLogs++ < 150) {
-                PlanetaryExpansion.LOGGER.info("[Censo] {} ({}) ha salido de la caja de su nave: sitio en la nave {}, caja {}..{}, nave a {} bloques/tick, apoyado={}, rastreado={}, aire={}, sitio bueno guardado={}",
+                dev.antme08.planetaryexpansion.Diag.info("[Censo] {} ({}) ha salido de la caja de su nave: sitio en la nave {}, caja {}..{}, nave a {} bloques/tick, apoyado={}, rastreado={}, aire={}, sitio bueno guardado={}",
                         mob.getType().builtInRegistryHolder().key().location(), mob.getUUID().toString().substring(0, 4), fmt(nowLocal),
                         fmt(new Vec3(bb.minX(), bb.minY(), bb.minZ())), fmt(new Vec3(bb.maxX() + 1, bb.maxY() + 1, bb.maxZ() + 1)),
                         round(shipSpeed), mob.onGround(), tracked, mob.getAirSupply(), tr.good != null);
             }
             tr.inside = insideNow;
             if (tr.good != null && !goodOk(ship, tr.good)) {
-                if (watchLogs++ < 40) PlanetaryExpansion.LOGGER.info("[Naves] mob {} ({}): su sitio bueno guardado está fuera de la caja de la nave; se descarta",
+                if (watchLogs++ < 40) dev.antme08.planetaryexpansion.Diag.info("[Naves] mob {} ({}): su sitio bueno guardado está fuera de la caja de la nave; se descarta",
                         mob.getType().builtInRegistryHolder().key().location(), mob.getUUID().toString().substring(0, 4));
                 tr.good = null;
             }
@@ -154,7 +154,7 @@ public final class ShipMobCarry {
                 mob.setDeltaMovement(Vec3.ZERO);
                 mob.fallDistance = 0;
                 tr.seen = nowT;
-                if (escapeLogs++ < 80) PlanetaryExpansion.LOGGER.info("[Naves] mob {} ({}) estaba fuera de la nave a {} bloques/tick: se le devuelve a su último sitio dentro (rastreado={})",
+                if (escapeLogs++ < 80) dev.antme08.planetaryexpansion.Diag.info("[Naves] mob {} ({}) estaba fuera de la nave a {} bloques/tick: se le devuelve a su último sitio dentro (rastreado={})",
                         mob.getType().builtInRegistryHolder().key().location(), mob.getUUID().toString().substring(0, 4), round(shipSpeed), tracked);
                 return;
             }
@@ -181,7 +181,7 @@ public final class ShipMobCarry {
             tr.seen = now2(mob);               // sigue en la nave: se le sigue vigilando
             if (logged < 20) {
                 logged++;
-                PlanetaryExpansion.LOGGER.info("[Naves] mob {} devuelto a la nave: la nave se movió {} bloques en un tick y el mob solo {} (apoyado={})",
+                dev.antme08.planetaryexpansion.Diag.info("[Naves] mob {} devuelto a la nave: la nave se movió {} bloques en un tick y el mob solo {} (apoyado={})",
                         mob.getType().builtInRegistryHolder().key().location(), round(sl), round(after.subtract(before).length()), tracked);
             }
         } catch (Throwable e) {

@@ -126,7 +126,7 @@ public final class ShipGroups {
                     }
                     if (best < 60) {
                         var trk = Sable.HELPER.getTrackingOrVehicleSubLevel(pl);
-                        PlanetaryExpansion.LOGGER.info("[Naves] jugador {} al viajar el grupo: a {} bloques de la caja de las naves, sobre una nave={}, sentado={}",
+                        dev.antme08.planetaryexpansion.Diag.info("[Naves] jugador {} al viajar el grupo: a {} bloques de la caja de las naves, sobre una nave={}, sentado={}",
                                 pl.getName().getString(), String.format("%.1f", best), trk != null, pl.getVehicle() != null);
                     }
                 }

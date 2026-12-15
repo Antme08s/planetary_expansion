@@ -27,7 +27,7 @@ public final class ShipCensus {
 
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post event) {
-        if (failed || event.getServer().getTickCount() % 20 != 3 || lines > 600) return;
+        if (!dev.antme08.planetaryexpansion.Diag.on() || failed || event.getServer().getTickCount() % 20 != 3 || lines > 600) return;
         try {
             for (ServerLevel level : event.getServer().getAllLevels()) {
                 if (level.players().isEmpty() && !(SubLevelContainer.getContainer(level) != null)) continue;
@@ -74,7 +74,7 @@ public final class ShipCensus {
                     }
                 }
                 lines++;
-                PlanetaryExpansion.LOGGER.info("[Censo] {}: nave más rápida a {} bloques/tick; criaturas en cajas de nave={}, apoyadas={}, peces={}, cerca de una nave sin que la lleve nadie={}{}",
+                dev.antme08.planetaryexpansion.Diag.info("[Censo] {}: nave más rápida a {} bloques/tick; criaturas en cajas de nave={}, apoyadas={}, peces={}, cerca de una nave sin que la lleve nadie={}{}",
                         level.dimension().location(), String.format("%.2f", fastSpeed), inPlot, tracked, fish, lost, lostList);
             }
         } catch (Throwable t) {

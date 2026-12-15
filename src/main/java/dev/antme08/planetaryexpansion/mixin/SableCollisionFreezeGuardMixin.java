@@ -30,7 +30,7 @@ public abstract class SableCollisionFreezeGuardMixin {
         double v = original.call(box);
         if (v > LIMIT) {
             if (v <= 1.25e8 && planetaryExpansion$logs++ < 80) {
-                PlanetaryExpansion.LOGGER.info("[Naves] {} ({}): caja de choque con una nave de {} bloques (la nave saltó de golpe); se salta este tick para no congelar el juego ({})",
+                dev.antme08.planetaryexpansion.Diag.info("[Naves] {} ({}): caja de choque con una nave de {} bloques (la nave saltó de golpe); se salta este tick para no congelar el juego ({})",
                         entity == null ? "?" : entity.getType().builtInRegistryHolder().key().location(),
                         entity == null ? "?" : (entity.level().isClientSide ? "cliente" : "servidor"),
                         String.format("%.0f", v), Thread.currentThread().getName());

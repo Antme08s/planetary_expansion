@@ -109,7 +109,7 @@ public final class ShipTransferGuard {
                 if (waterLogs < 80 && tickCounter % 10 == 0 && player.isInWater() || (waterLogs < 80 && tickCounter % 10 == 0 && player.isEyeInFluid(net.minecraft.tags.FluidTags.WATER))) {
                     waterLogs++;
                     Vec3 dm = player.getDeltaMovement();
-                    PlanetaryExpansion.LOGGER.info("[Agua] {} en agua de nave: enAgua={}, nadando={}, apoyado={}, vel={}, nave a {} bloques/tick, rastreado={}",
+                    dev.antme08.planetaryexpansion.Diag.info("[Agua] {} en agua de nave: enAgua={}, nadando={}, apoyado={}, vel={}, nave a {} bloques/tick, rastreado={}",
                             player.getName().getString(), player.isInWater(), player.isSwimming(), player.onGround(),
                             String.format("%.2f/%.2f/%.2f", dm.x, dm.y, dm.z),
                             String.format("%.2f", ship.logicalPose().position().distance(ship.lastPose().position())),
@@ -132,7 +132,7 @@ public final class ShipTransferGuard {
                 if (insideShip(ship, plot)) GOOD.put(player.getUUID(), new Good(ship.getUniqueId(), new Vector3d(rel)));
                 else if (tickCounter % 40 == 0 && goodMiss++ < 40) {
                     var bb = ship.getPlot().getBoundingBox();
-                    PlanetaryExpansion.LOGGER.info("[Naves] {} va en la nave {} pero su sitio no cuenta como dentro del casco: pies {} , caja {}..{}, rastreado={}",
+                    dev.antme08.planetaryexpansion.Diag.info("[Naves] {} va en la nave {} pero su sitio no cuenta como dentro del casco: pies {} , caja {}..{}, rastreado={}",
                             player.getName().getString(), ship.getUniqueId().toString().substring(0, 8), fmtV(plot),
                             String.format("%d/%d/%d", bb.minX(), bb.minY(), bb.minZ()), String.format("%d/%d/%d", bb.maxX() + 1, bb.maxY() + 1, bb.maxZ() + 1),
                             Sable.HELPER.getTrackingSubLevel((Entity) player) != null);
@@ -202,12 +202,12 @@ public final class ShipTransferGuard {
                 // llevaba varios ticks sin nave cerca (se cayó a través del suelo): se le devuelve a su último sitio en ella
                 if (d.length() > 80.0) return false;
                 own = new Vector3d();
-                if (assistLogs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] {} llevaba {} ticks separado de su nave ({} bloques de su sitio, nave a {} bloques/tick): se le devuelve",
+                if (assistLogs++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] {} llevaba {} ticks separado de su nave ({} bloques de su sitio, nave a {} bloques/tick): se le devuelve",
                         player.getName().getString(), gap, String.format("%.1f", d.length()), String.format("%.1f", sp));
             } else {
                 own = d.add(sd, new Vector3d());                                   // lo que se ha movido él solo
                 if (own.length() > Math.max(6.0, 3.0 * sp + 2.0)) {   // a 3,4 bloques/tick el juego va 1-2 ticks por detrás
-                    if (assistLogs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] {} se separó {} bloques de golpe de su nave ({} bloques/tick): no se le puede seguir (¿teletransporte?)",
+                    if (assistLogs++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] {} se separó {} bloques de golpe de su nave ({} bloques/tick): no se le puede seguir (¿teletransporte?)",
                             player.getName().getString(), String.format("%.1f", own.length()), String.format("%.1f", sp));
                     return false;
                 }
@@ -232,18 +232,18 @@ public final class ShipTransferGuard {
                     }
                 }
                 if (goodLocal == null) {
-                    if (goodLogs++ < 40) PlanetaryExpansion.LOGGER.info("[Naves] {}: su sitio apuntado queda fuera del casco y no hay sitio bueno en esta nave: no se le sujeta fuera",
+                    if (goodLogs++ < 40) dev.antme08.planetaryexpansion.Diag.info("[Naves] {}: su sitio apuntado queda fuera del casco y no hay sitio bueno en esta nave: no se le sujeta fuera",
                             player.getName().getString());
                     ASSIST_TICKS.remove(player.getUUID());
                     return false;
                 }
-                if (goodLogs++ < 40) PlanetaryExpansion.LOGGER.info("[Naves] {}: su sitio apuntado ({}) queda fuera del casco: se le pone en su último sitio bueno dentro ({}, pieza {})",
+                if (goodLogs++ < 40) dev.antme08.planetaryexpansion.Diag.info("[Naves] {}: su sitio apuntado ({}) queda fuera del casco: se le pone en su último sitio bueno dentro ({}, pieza {})",
                         player.getName().getString(), fmtV(newLocal.sub(pose.rotationPoint(), new Vector3d())), fmtV(goodLocal.sub(pose.rotationPoint(), new Vector3d())),
                         g.ship().equals(ship.getUniqueId()) ? "la misma" : "otra del grupo");
                 newLocal = goodLocal;
             }
             Vector3d target = pose.transformPosition(newLocal, new Vector3d());
-            if (assistDetail++ < 400) PlanetaryExpansion.LOGGER.info("[Naves] ayuda a {}: sitio en la nave {}, desvío mundo {}, propio en nave {}, destino mundo {} (jugador estaba en {}), nave a {} bloques/tick, hueco={} ticks",
+            if (assistDetail++ < 400) dev.antme08.planetaryexpansion.Diag.info("[Naves] ayuda a {}: sitio en la nave {}, desvío mundo {}, propio en nave {}, destino mundo {} (jugador estaba en {}), nave a {} bloques/tick, hueco={} ticks",
                     player.getName().getString(), fmtV(prev.rel()), fmtV(d), fmtV(ownLocal), fmtV(target),
                     String.format("%.1f/%.1f/%.1f", player.getX(), player.getY(), player.getZ()), String.format("%.2f", sp), gap);
             player.connection.teleport(target.x, target.y, target.z, player.getYRot(), player.getXRot());
@@ -254,7 +254,7 @@ public final class ShipTransferGuard {
             LAST.put(player.getUUID(), info);
             HOME.put(player.getUUID(), info);
             int n = ASSIST_TICKS.merge(player.getUUID(), 1, Integer::sum);
-            if ((n == 1 || n % 100 == 0) && assistLogs++ < 40) PlanetaryExpansion.LOGGER.info("[Naves] {} se quedaba atrás de su nave ({} bloques/tick): se le mueve con ella ({} ticks seguidos)",
+            if ((n == 1 || n % 100 == 0) && assistLogs++ < 40) dev.antme08.planetaryexpansion.Diag.info("[Naves] {} se quedaba atrás de su nave ({} bloques/tick): se le mueve con ella ({} ticks seguidos)",
                     player.getName().getString(), String.format("%.1f", sp), n);
             return true;
         } catch (Throwable t) {

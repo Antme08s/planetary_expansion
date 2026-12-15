@@ -36,7 +36,7 @@ public final class ShipSwimFix {
     /** Diagnóstico: lo que "ve" el juego al empezar el tick (antes de decidir si salta o nada). */
     @SubscribeEvent
     public static void onClientTickPre(ClientTickEvent.Pre event) {
-        if (failed || preLogs >= 40) return;
+        if (!dev.antme08.planetaryexpansion.Diag.on() || failed || preLogs >= 40) return;
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null || mc.isPaused() || p.isSpectator() || p.input == null || !p.input.jumping) return;
@@ -44,7 +44,7 @@ public final class ShipSwimFix {
             if (!p.isEyeInFluid(FluidTags.WATER) && !p.isInWater()) return;
             if (Sable.HELPER.getTrackingSubLevel(p) == null && Sable.HELPER.getLastTrackingSubLevel(p) == null) return;
             preLogs++;
-            PlanetaryExpansion.LOGGER.info("[Nadar] inicio de tick: enAgua={}, alturaAgua={}, apoyado={}, vel.y={} ",
+            dev.antme08.planetaryexpansion.Diag.info("[Nadar] inicio de tick: enAgua={}, alturaAgua={}, apoyado={}, vel.y={} ",
                     p.isInWater(), String.format("%.2f", p.getFluidHeight(FluidTags.WATER)), p.onGround(), String.format("%.3f", p.getDeltaMovement().y));
         } catch (Throwable t) {
             failed = true;
@@ -67,11 +67,11 @@ public final class ShipSwimFix {
             double h = p.getFluidHeight(FluidTags.WATER);
             double threshold = p.getFluidJumpThreshold();
             boolean onShip = Sable.HELPER.getTrackingSubLevel(p) != null || Sable.HELPER.getLastTrackingSubLevel(p) != null;
-            dev.antme08.planetaryexpansion.transporter.SwimTrace.watched = (jumping && onShip) ? p : null;
+            dev.antme08.planetaryexpansion.transporter.SwimTrace.watched = (jumping && onShip && dev.antme08.planetaryexpansion.Diag.on()) ? p : null;
             if (jumping && onShip && logs < 150 && p.tickCount % 10 == 0) {
                 logs++;
                 Vec3 dm = p.getDeltaMovement();
-                PlanetaryExpansion.LOGGER.info("[Nadar] cliente: espacio pulsado en el agua de una nave: ojosBajoAgua={}, enAgua={}, alturaAgua={}, umbral={}, apoyado={}, vel.y={}, tickCount={}",
+                dev.antme08.planetaryexpansion.Diag.info("[Nadar] cliente: espacio pulsado en el agua de una nave: ojosBajoAgua={}, enAgua={}, alturaAgua={}, umbral={}, apoyado={}, vel.y={}, tickCount={}",
                         eyeWater, p.isInWater(), String.format("%.2f", h), threshold, p.onGround(), String.format("%.2f", dm.y), p.tickCount);
             }
             // Ráfaga tick a tick (60 ticks tras empezar a pulsar espacio en el agua de una nave): qué hace la velocidad vertical
@@ -82,7 +82,7 @@ public final class ShipSwimFix {
                     Vec3 dm = p.getDeltaMovement();
                     double dy = p.getY() - lastY;
                     lastY = p.getY();
-                    PlanetaryExpansion.LOGGER.info("[Nadar] tick {}: espacio={}, vel.y={}, cambio de y={}, alturaAgua={}, ojosBajoAgua={}, apoyado={}, gravedad={}, nadando={}, noGravity={}, flotando={}",
+                    dev.antme08.planetaryexpansion.Diag.info("[Nadar] tick {}: espacio={}, vel.y={}, cambio de y={}, alturaAgua={}, ojosBajoAgua={}, apoyado={}, gravedad={}, nadando={}, noGravity={}, flotando={}",
                             60 - burst, jumping, String.format("%.3f", dm.y), String.format("%.3f", dy), String.format("%.2f", h), eyeWater, p.onGround(),
                             String.format("%.4f", p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY)), p.isSwimming(), p.isNoGravity(), p.getAbilities().mayfly);
                 }
@@ -96,14 +96,14 @@ public final class ShipSwimFix {
             if (jumping && onShip && eyeWater && p.onGround() && p.getDeltaMovement().y < 0.05) {
                 Vec3 dm0 = p.getDeltaMovement();
                 p.setDeltaMovement(dm0.x, 0.12, dm0.z);
-                if (fixed++ < 12) PlanetaryExpansion.LOGGER.info("[Nadar] cliente: pegado al fondo del agua de la nave pulsando espacio: se le despega (vel.y {} -> 0.12)",
+                if (fixed++ < 12) dev.antme08.planetaryexpansion.Diag.info("[Nadar] cliente: pegado al fondo del agua de la nave pulsando espacio: se le despega (vel.y {} -> 0.12)",
                         String.format("%.2f", dm0.y));
             }
             if (PUSH && jumping && onShip && p.isInWater() && h > threshold) {
                 Vec3 dm = p.getDeltaMovement();
                 double target = eyeWater ? 0.2 : 0.12;
                 if (dm.y < target) p.setDeltaMovement(dm.x, target, dm.z);
-                if (fixed++ < 8) PlanetaryExpansion.LOGGER.info("[Nadar] cliente: empujón de nado a mano (vel.y {} -> {}, alturaAgua={}, apoyado={})",
+                if (fixed++ < 8) dev.antme08.planetaryexpansion.Diag.info("[Nadar] cliente: empujón de nado a mano (vel.y {} -> {}, alturaAgua={}, apoyado={})",
                         String.format("%.2f", dm.y), String.format("%.2f", target), String.format("%.2f", h), p.onGround());
             }
         } catch (Throwable t) {

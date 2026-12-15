@@ -195,7 +195,7 @@ public final class ShipSwimmers {
         var first = it.next();
         it.remove();
         ARRIVING.put(e.getUUID(), first.getValue());
-        if (arrivalLogs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] aldeano {} ({}) sustituido por uno de MCA ({}): hereda su sitio en la nave",
+        if (arrivalLogs++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] aldeano {} ({}) sustituido por uno de MCA ({}): hereda su sitio en la nave",
                 "minecraft:villager", first.getKey().toString().substring(0, 8), e.getUUID().toString().substring(0, 8));
     }
     private static final java.util.Map<java.util.UUID, Arrival> ARRIVING = new java.util.concurrent.ConcurrentHashMap<>();
@@ -221,10 +221,10 @@ public final class ShipSwimmers {
             if (diagnostics < 60 && entity instanceof net.minecraft.world.entity.LivingEntity) {
                 diagnostics++;
                 Vec3 l0 = oldShip.logicalPose().transformPositionInverse(entity.position().add(0, entity.getBbHeight() / 2.0, 0));
-                PlanetaryExpansion.LOGGER.info("[Naves] criatura que viaja: {} ({}), dentro de la nave={}, pasajera={}, apuntada={}",
+                dev.antme08.planetaryexpansion.Diag.info("[Naves] criatura que viaja: {} ({}), dentro de la nave={}, pasajera={}, apuntada={}",
                         entity.getType().builtInRegistryHolder().key().location(), entity.getUUID().toString().substring(0, 8),
                         insideBounds(oldShip, l0, 0.5), entity.isPassenger(), map.get(oldShip.getUniqueId()) != null);
-                PlanetaryExpansion.LOGGER.info("[Naves]   pose anterior dentro={}, apoyada en esta nave={}/{}",
+                dev.antme08.planetaryexpansion.Diag.info("[Naves]   pose anterior dentro={}, apoyada en esta nave={}/{}",
                         insideBounds(oldShip, oldShip.lastPose().transformPositionInverse(entity.position().add(0, entity.getBbHeight() / 2.0, 0)), 0.5),
                         Sable.HELPER.getTrackingSubLevel(entity) == oldShip, Sable.HELPER.getLastTrackingSubLevel(entity) == oldShip);
             }
@@ -261,13 +261,13 @@ public final class ShipSwimmers {
             long nowT = entity.level().getGameTime();
             double[] prevScore = ARRIVAL_SCORE.get(entity.getUUID());
             if (prevScore != null && nowT - (long) prevScore[1] <= 2 && prevScore[0] >= score) {
-                if (scoreLogs++ < 40) PlanetaryExpansion.LOGGER.info("[Naves] criatura {} ({}): la nave {} la lleva peor ({}) que la ya apuntada ({}); se ignora",
+                if (scoreLogs++ < 40) dev.antme08.planetaryexpansion.Diag.info("[Naves] criatura {} ({}): la nave {} la lleva peor ({}) que la ya apuntada ({}); se ignora",
                         entity.getType().builtInRegistryHolder().key().location(), entity.getUUID().toString().substring(0, 8),
                         oldShip.getUniqueId().toString().substring(0, 8), String.format("%.1f", score), String.format("%.1f", prevScore[0]));
                 return;
             }
             if (prevScore != null && nowT - (long) prevScore[1] <= 2 && scoreLogs++ < 40)
-                PlanetaryExpansion.LOGGER.info("[Naves] criatura {} ({}): se apunta en la nave {} (la lleva mejor: {} frente a {})",
+                dev.antme08.planetaryexpansion.Diag.info("[Naves] criatura {} ({}): se apunta en la nave {} (la lleva mejor: {} frente a {})",
                         entity.getType().builtInRegistryHolder().key().location(), entity.getUUID().toString().substring(0, 8),
                         oldShip.getUniqueId().toString().substring(0, 8), String.format("%.1f", score), String.format("%.1f", prevScore[0]));
             ARRIVAL_SCORE.put(entity.getUUID(), new double[]{score, nowT});
@@ -289,7 +289,7 @@ public final class ShipSwimmers {
         if (a == null) return false;
         if (e.level().getGameTime() > a.deadline()) {
             ARRIVING.remove(e.getUUID());
-            if (arrivalLogs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] criatura {} ({}): venció el plazo de llegada sin poder colocarla en su nave (y={})",
+            if (arrivalLogs++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] criatura {} ({}): venció el plazo de llegada sin poder colocarla en su nave (y={})",
                     e.getType().builtInRegistryHolder().key().location(), e.getUUID().toString().substring(0, 8), String.format("%.0f", e.getY()));
             return false;
         }
@@ -301,12 +301,12 @@ public final class ShipSwimmers {
         }
         if (ship == null || !e.level().isLoaded(BlockPos.containing(a.pos()))) return false;   // aún no está: se espera
         ARRIVING.remove(e.getUUID());
-        if (arrivalLogs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] criatura {} ({}) colocada en su nave tras llegar (estaba en y={})",
+        if (arrivalLogs++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] criatura {} ({}) colocada en su nave tras llegar (estaba en y={})",
                 e.getType().builtInRegistryHolder().key().location(), e.getUUID().toString().substring(0, 8), String.format("%.0f", e.getY()));
         Vec3 spot = safeSpot(e, a.pos(), ship);
         if (spot != a.pos() && arrivalLogs++ < 60) {
             BlockPos cb = BlockPos.containing(a.pos());
-            PlanetaryExpansion.LOGGER.info("[Naves] criatura {} ({}): su sitio en la nave estaba ocupado, se la pone {} bloques más allá (bloque en su sitio={}, encima={}, debajo={}, mundo cargado={})",
+            dev.antme08.planetaryexpansion.Diag.info("[Naves] criatura {} ({}): su sitio en la nave estaba ocupado, se la pone {} bloques más allá (bloque en su sitio={}, encima={}, debajo={}, mundo cargado={})",
                     e.getType().builtInRegistryHolder().key().location(), e.getUUID().toString().substring(0, 8), String.format("%.1f", spot.distanceTo(a.pos())),
                     e.level().getBlockState(cb).getBlock().builtInRegistryHolder().key().location(),
                     e.level().getBlockState(cb.above()).getBlock().builtInRegistryHolder().key().location(),
@@ -363,7 +363,7 @@ public final class ShipSwimmers {
                 }
             }
             if (best != null && best.equals(center)) return center;
-            if (best == null && arrivalLogs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] criatura {}: no hay sitio libre dentro de la nave cerca de su sitio guardado {}",
+            if (best == null && arrivalLogs++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] criatura {}: no hay sitio libre dentro de la nave cerca de su sitio guardado {}",
                     e.getType().builtInRegistryHolder().key().location(), String.format("%.1f/%.1f/%.1f", center.x, center.y, center.z));
             return best == null ? center : best;
         } catch (Throwable t) {
@@ -503,7 +503,7 @@ public final class ShipSwimmers {
                 if (fishTrace < 160 && (mob.tickCount <= 3 || (st != null && !mob.isInWater() && mob.tickCount <= 400)) && (Sable.HELPER.getContaining(level, mob.position()) != null | st != null
                         | Sable.HELPER.getTrackingSubLevel((Entity) mob) != null)) {
                     fishTrace++;
-                    PlanetaryExpansion.LOGGER.info("[Peces] {} ({}) tick {}: pos {}, vel {}, paseo={}, apoyado={}, en agua={}",
+                    dev.antme08.planetaryexpansion.Diag.info("[Peces] {} ({}) tick {}: pos {}, vel {}, paseo={}, apoyado={}, en agua={}",
                             mob.getType().builtInRegistryHolder().key().location(), mob.getUUID().toString().substring(0, 4), mob.tickCount,
                             String.format("%.1f/%.1f/%.1f", mob.getX(), mob.getY(), mob.getZ()),
                             String.format("%.2f/%.2f/%.2f", mob.getDeltaMovement().x, mob.getDeltaMovement().y, mob.getDeltaMovement().z),

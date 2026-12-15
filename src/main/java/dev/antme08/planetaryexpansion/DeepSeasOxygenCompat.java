@@ -173,7 +173,7 @@ public final class DeepSeasOxygenCompat {
                     around.append(' ').append(d.getName()).append('=').append(level.getBlockState(n).getBlock().getDescriptionId())
                             .append(in ? "(aire)" : "");
                 }
-                PlanetaryExpansion.LOGGER.info("[Oxígeno] {} sin aire junto a una nave con oxígeno: cabeza en {} local {} ({}),{}",
+                dev.antme08.planetaryexpansion.Diag.info("[Oxígeno] {} sin aire junto a una nave con oxígeno: cabeza en {} local {} ({}),{}",
                         player.getName().getString(), level.getBlockState(cell), cell,
                         String.format("%.2f %.2f %.2f", local.x - cell.getX(), local.y - cell.getY(), local.z - cell.getZ()), around);
                 return;

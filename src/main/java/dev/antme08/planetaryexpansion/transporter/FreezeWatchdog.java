@@ -32,10 +32,11 @@ public final class FreezeWatchdog {
 
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
+        if (!dev.antme08.planetaryexpansion.Diag.on()) return;
         serverThread = Thread.currentThread();
         long now = System.currentTimeMillis();
         if (serverDumped != 0) {
-            PlanetaryExpansion.LOGGER.info("[Congelado] el servidor vuelve a ir: estuvo parado {} ms", now - serverLast);
+            dev.antme08.planetaryexpansion.Diag.info("[Congelado] el servidor vuelve a ir: estuvo parado {} ms", now - serverLast);
             serverDumped = 0;
         }
         serverLast = now;
@@ -44,13 +45,14 @@ public final class FreezeWatchdog {
 
     /** Lo llama la parte de cliente en cada tick (ver ClientFreezeTick). */
     public static void clientTick(boolean paused, boolean inWorld) {
+        if (!dev.antme08.planetaryexpansion.Diag.on()) return;
         clientPaused = paused;
         clientActive = inWorld && !paused;
         if (paused) serverLast = System.currentTimeMillis(); // con el menú de pausa el servidor del mundo propio se para a propósito
         clientThread = Thread.currentThread();
         long now = System.currentTimeMillis();
         if (clientDumped != 0) {
-            PlanetaryExpansion.LOGGER.info("[Congelado] el juego vuelve a ir: estuvo parado {} ms", now - clientLast);
+            dev.antme08.planetaryexpansion.Diag.info("[Congelado] el juego vuelve a ir: estuvo parado {} ms", now - clientLast);
             clientDumped = 0;
         }
         clientLast = now;
@@ -94,6 +96,6 @@ public final class FreezeWatchdog {
             if (++n >= 45) break;
         }
         dumps++;
-        PlanetaryExpansion.LOGGER.warn("[Congelado] el {} lleva {} ms sin terminar un tick ({}); está en:{}", what, stalled, t.getState(), sb);
+        dev.antme08.planetaryexpansion.Diag.warn("[Congelado] el {} lleva {} ms sin terminar un tick ({}); está en:{}", what, stalled, t.getState(), sb);
     }
 }

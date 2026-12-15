@@ -30,7 +30,7 @@ public final class ShipTrackingCheck {
 
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post event) {
-        if (failed || event.getServer().getTickCount() % 20 != 11) return;
+        if (!dev.antme08.planetaryexpansion.Diag.on() || failed || event.getServer().getTickCount() % 20 != 11) return;
         try {
             for (ServerLevel level : event.getServer().getAllLevels()) {
                 if (level.players().isEmpty()) continue;
@@ -76,21 +76,21 @@ public final class ShipTrackingCheck {
                         }
                         if (listLogs < 400 && event.getServer().getTickCount() % 100 == 11) {
                             listLogs++;
-                            PlanetaryExpansion.LOGGER.info("[Visible] {} ({}): nave {} a {} bloques/tick, a {} bloques del jugador, mundo {}, en coordenadas de la nave={}, se le envía={}",
+                            dev.antme08.planetaryexpansion.Diag.info("[Visible] {} ({}): nave {} a {} bloques/tick, a {} bloques del jugador, mundo {}, en coordenadas de la nave={}, se le envía={}",
                                     mob.getType().builtInRegistryHolder().key().location(), mob.getUUID().toString().substring(0, 4),
                                     ship.getUniqueId().toString().substring(0, 8), String.format("%.2f", speed), String.format("%.0f", d),
                                     String.format("%.1f/%.1f/%.1f", world.x, world.y, world.z), inPlot, seen);
                         }
                         if (!seen) {
                             missing++;
-                            if (logs++ < 120) PlanetaryExpansion.LOGGER.info("[Visible] el servidor NO le envía {} ({}) a {} (a {} bloques, nave a {} bloques/tick, en el registro de seguimiento={})",
+                            if (logs++ < 120) dev.antme08.planetaryexpansion.Diag.info("[Visible] el servidor NO le envía {} ({}) a {} (a {} bloques, nave a {} bloques/tick, en el registro de seguimiento={})",
                                     mob.getType().builtInRegistryHolder().key().location(), mob.getUUID().toString().substring(0, 4), p.getName().getString(),
                                     String.format("%.0f", d), String.format("%.2f", speed), tracked != null);
                         }
                     }
                 }
                 if (checked > 0 && fastest >= 0.3 && summaries++ < 200)
-                    PlanetaryExpansion.LOGGER.info("[Visible] servidor {}: {} criaturas de naves cerca del jugador, {} sin enviarse (nave más rápida a {} bloques/tick)",
+                    dev.antme08.planetaryexpansion.Diag.info("[Visible] servidor {}: {} criaturas de naves cerca del jugador, {} sin enviarse (nave más rápida a {} bloques/tick)",
                             level.dimension().location(), checked, missing, String.format("%.2f", fastest));
             }
         } catch (Throwable t) {

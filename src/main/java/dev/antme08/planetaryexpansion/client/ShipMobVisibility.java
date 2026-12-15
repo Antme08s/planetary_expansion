@@ -79,19 +79,19 @@ public final class ShipMobVisibility {
                 if (o) outOfCam++;
                 if (c && logs < 40) {
                     logs++;
-                    PlanetaryExpansion.LOGGER.info("[Visible] Entity Culling tenía oculta a {} ({}) en una nave (fuera de cámara={}): se vuelve a mostrar",
+                    dev.antme08.planetaryexpansion.Diag.info("[Visible] Entity Culling tenía oculta a {} ({}) en una nave (fuera de cámara={}): se vuelve a mostrar",
                             e.getType().builtInRegistryHolder().key().location(), e.getId(), o);
                 }
                 setTimeout.invoke(e);
                 if (mc.player.tickCount % 100 == 0 && listLogs < 300) {
                     listLogs++;
-                    PlanetaryExpansion.LOGGER.info("[Visible] cliente: {} ({}) a {} bloques, oculta={}, fuera de cámara={}",
+                    dev.antme08.planetaryexpansion.Diag.info("[Visible] cliente: {} ({}) a {} bloques, oculta={}, fuera de cámara={}",
                             e.getType().builtInRegistryHolder().key().location(), e.getId(), String.format("%.0f", e.distanceTo(mc.player)), c, o);
                 }
             }
             if (onShips > 0 && mc.player.tickCount % 100 == 0 && summaries < 60) {
                 summaries++;
-                PlanetaryExpansion.LOGGER.info("[Visible] cliente: {} criaturas en naves que el juego conoce; ocultas por Entity Culling={}, fuera de cámara={}",
+                dev.antme08.planetaryexpansion.Diag.info("[Visible] cliente: {} criaturas en naves que el juego conoce; ocultas por Entity Culling={}, fuera de cámara={}",
                         onShips, culled, outOfCam);
             }
         } catch (Throwable t) {

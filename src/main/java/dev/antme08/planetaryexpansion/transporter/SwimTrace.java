@@ -29,7 +29,7 @@ public final class SwimTrace {
             sb.append("\n    ").append(c).append('.').append(f.getMethodName()).append(':').append(f.getLineNumber());
             if (++n >= 14) break;
         }
-        PlanetaryExpansion.LOGGER.info("[Nadar] la velocidad vertical cambia de golpe {} -> {} (en agua={}, apoyado={}); lo hace:{}",
+        dev.antme08.planetaryexpansion.Diag.info("[Nadar] la velocidad vertical cambia de golpe {} -> {} (en agua={}, apoyado={}); lo hace:{}",
                 String.format("%.3f", oldV.y), String.format("%.3f", newV.y), self.isInWater(), self.onGround(), sb);
     }
 }

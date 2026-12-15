@@ -82,7 +82,7 @@ public final class ShipKeeper {
                     if (h == null) {
                         if (container.addForceLoadTicket(ship, type(), Unit.INSTANCE)) {
                             HELD.put(id, new Held(level, now));
-                            if (logs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] se mantiene cargada la nave {} en {} mientras se mueva con criaturas o le lleguen", id.toString().substring(0, 8), level.dimension().location());
+                            if (logs++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] se mantiene cargada la nave {} en {} mientras se mueva con criaturas o le lleguen", id.toString().substring(0, 8), level.dimension().location());
                         }
                     } else {
                         HELD.put(id, new Held(h.level(), now));
@@ -107,7 +107,7 @@ public final class ShipKeeper {
             if (SubLevelContainer.getContainer(h.level()) instanceof ServerSubLevelContainer c && c.getSubLevel(id) instanceof ServerSubLevel ship) {
                 c.removeForceLoadTicket(ship, type(), Unit.INSTANCE);
             }
-            if (logs++ < 60) PlanetaryExpansion.LOGGER.info("[Naves] se suelta la nave {}: ya está quieta o sin criaturas", id.toString().substring(0, 8));
+            if (logs++ < 60) dev.antme08.planetaryexpansion.Diag.info("[Naves] se suelta la nave {}: ya está quieta o sin criaturas", id.toString().substring(0, 8));
         } catch (Throwable ignored) {
         }
     }
